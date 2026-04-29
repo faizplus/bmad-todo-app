@@ -1,5 +1,13 @@
 # Deferred Work
 
+## Deferred from: code review of 3-1-api-client-todo-context-provider (2026-04-29)
+
+- Race condition: concurrent mutations use stale snapshots for rollback — Story 3-4 handles with pending tracking/button disabling
+- No AbortController cleanup on unmount — React 19 removed the warning; no user-facing bug currently
+- No response-shape validation (trusts response.data.data blindly) — backend co-developed; add Zod validation at boundary if external APIs integrated
+- No request timeout on Axios instance — nice-to-have; not in spec requirements
+- No loading/disabled state for mutations (invites duplicate submissions) — Story 3-4 adds per-item pending state
+
 ## Deferred from: code review of 2-3-database-repository-integration-tests (2026-04-29)
 
 - No tests for invalid inputs (empty text, malformed UUID) — route layer handles validation via Zod; repository tests focus on contract not boundary defense

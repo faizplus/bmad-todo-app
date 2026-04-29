@@ -1,6 +1,6 @@
 # Story 3.1: API Client & Todo Context Provider
 
-Status: review
+Status: done
 
 ## Story
 
@@ -294,8 +294,17 @@ None — clean implementation with no blockers.
 - Task 4: Lint passes (with targeted suppressions for standard Context pattern), all 21 frontend tests pass, no new type errors
 - Pre-existing tsc -b issues noted: test infra files (setup.ts, todo.test.ts, vite.config.ts) have type mismatches in app tsconfig — not introduced by this story
 
+### Review Findings
+
+- [x] [Review][Defer] Race condition: concurrent mutations use stale snapshots for rollback — deferred, Story 3-4 handles with pending tracking
+- [x] [Review][Defer] No AbortController cleanup on unmount — deferred, React 19 removed the warning; no user-facing bug
+- [x] [Review][Defer] No response-shape validation (trusts response.data.data) — deferred, backend co-developed and tested
+- [x] [Review][Defer] No request timeout on Axios instance — deferred, not in spec
+- [x] [Review][Defer] No loading/disabled state for mutations — deferred, Story 3-4 adds pending tracking
+
 ### Change Log
 
+- 2026-04-29: Code review complete — 0 patch, 5 deferred, 8 dismissed
 - 2026-04-29: Implemented API service layer and TodoContext provider with full test coverage
 
 ### File List

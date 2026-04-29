@@ -7,7 +7,8 @@ const api = axios.create({
 
 const extractError = (error: unknown): never => {
   if (axios.isAxiosError(error)) {
-    const message = error.response?.data?.error || 'Something went wrong';
+    const raw = error.response?.data?.error;
+    const message = typeof raw === 'string' ? raw : 'Something went wrong';
     throw new Error(message);
   }
   throw new Error('Something went wrong');
@@ -44,6 +45,6 @@ export const deleteTodo = async (id: string): Promise<void> => {
   try {
     await api.delete(`/api/todos/${id}`);
   } catch (error) {
-    extractError(error);
+    return extractError(error);
   }
 };

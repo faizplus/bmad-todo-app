@@ -53,6 +53,7 @@ function TodoProvider({ children }: TodoProviderProps): React.JSX.Element {
     };
     const snapshot = [...todos];
 
+    setError(null);
     setTodos(prev => [...prev, tempTodo]);
 
     try {
@@ -67,6 +68,7 @@ function TodoProvider({ children }: TodoProviderProps): React.JSX.Element {
   const toggleTodo = async (id: string, completed: boolean): Promise<void> => {
     const snapshot = [...todos];
 
+    setError(null);
     setTodos(prev => prev.map(t => (t.id === id ? { ...t, completed } : t)));
 
     try {
@@ -81,6 +83,7 @@ function TodoProvider({ children }: TodoProviderProps): React.JSX.Element {
   const deleteTodo = async (id: string): Promise<void> => {
     const snapshot = [...todos];
 
+    setError(null);
     setTodos(prev => prev.filter(t => t.id !== id));
 
     try {
