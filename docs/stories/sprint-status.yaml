@@ -53,7 +53,7 @@ development_status:
   epic-2: in-progress
   2-1-health-check-api-skeleton: done
   2-2-todo-crud-api-with-validation: done
-  2-3-database-repository-integration-tests: ready-for-dev
+  2-3-database-repository-integration-tests: review
   epic-2-retrospective: optional
 
   # Epic 3: Frontend UI & Core Interactions

@@ -1,6 +1,6 @@
 # Story 2.3: Database Repository & Integration Tests
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -24,25 +24,25 @@ so that data access logic is verified independently from HTTP routes and I can t
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Create repository integration test file (AC: #1-#9, #11)
-  - [ ] 1.1 Create `backend/src/repositories/todos.repository.test.ts`
-  - [ ] 1.2 Set up `pg.Pool` pointing to test database (`bmad_todo_test`) in `beforeAll`
-  - [ ] 1.3 Add `afterEach` hook that truncates the `todos` table between tests
-  - [ ] 1.4 Add `afterAll` hook that closes the pool connection
-  - [ ] 1.5 Test `findAll` returns empty array when table is empty
-  - [ ] 1.6 Test `create` returns a Todo with UUID id, correct text, `completed: false`, valid `createdAt`
-  - [ ] 1.7 Test `findAll` returns todos ordered by `created_at ASC` after creating multiple
-  - [ ] 1.8 Test `findById` returns the correct todo when it exists
-  - [ ] 1.9 Test `findById` returns `null` for non-existent UUID
-  - [ ] 1.10 Test `update` sets `completed: true` and returns updated todo
-  - [ ] 1.11 Test `update` returns `null` for non-existent UUID
-  - [ ] 1.12 Test `remove` returns `true` and deletes the todo
-  - [ ] 1.13 Test `remove` returns `false` for non-existent UUID
-  - [ ] 1.14 Test data isolation: verify `afterEach` truncation works (test sees clean state)
-- [ ] Task 2: Validate all tests pass together (AC: #10, #11)
-  - [ ] 2.1 Run `npm run test` in `backend/` — all tests pass (health, routes, repository)
-  - [ ] 2.2 Run `npm run lint` — no lint errors
-  - [ ] 2.3 Run `npx tsc --noEmit` — no type errors
+- [x] Task 1: Create repository integration test file (AC: #1-#9, #11)
+  - [x] 1.1 Create `backend/src/repositories/todos.repository.test.ts`
+  - [x] 1.2 Set up `pg.Pool` pointing to test database (`bmad_todo_test`) in `beforeAll`
+  - [x] 1.3 Add `afterEach` hook that truncates the `todos` table between tests
+  - [x] 1.4 Add `afterAll` hook that closes the pool connection
+  - [x] 1.5 Test `findAll` returns empty array when table is empty
+  - [x] 1.6 Test `create` returns a Todo with UUID id, correct text, `completed: false`, valid `createdAt`
+  - [x] 1.7 Test `findAll` returns todos ordered by `created_at ASC` after creating multiple
+  - [x] 1.8 Test `findById` returns the correct todo when it exists
+  - [x] 1.9 Test `findById` returns `null` for non-existent UUID
+  - [x] 1.10 Test `update` sets `completed: true` and returns updated todo
+  - [x] 1.11 Test `update` returns `null` for non-existent UUID
+  - [x] 1.12 Test `remove` returns `true` and deletes the todo
+  - [x] 1.13 Test `remove` returns `false` for non-existent UUID
+  - [x] 1.14 Test data isolation: verify `afterEach` truncation works (test sees clean state)
+- [x] Task 2: Validate all tests pass together (AC: #10, #11)
+  - [x] 2.1 Run `npm run test` in `backend/` — all tests pass (health, routes, repository)
+  - [x] 2.2 Run `npm run lint` — no lint errors
+  - [x] 2.3 Run `npx tsc --noEmit` — no type errors
 
 ## Dev Notes
 
@@ -163,9 +163,24 @@ interface Todo {
 ## Dev Agent Record
 
 ### Agent Model Used
+Claude Opus 4.6 (GitHub Copilot)
 
 ### Debug Log References
+None — implementation was straightforward with no blockers.
 
 ### Completion Notes List
+- Created `backend/src/repositories/todos.repository.test.ts` with 10 integration tests covering all repository functions
+- Tests run against real PostgreSQL test database (`bmad_todo_test`) — no mocking
+- Used `pg.Pool` directly (no Fastify app instance) per story requirements
+- TRUNCATE-based cleanup in `afterEach` ensures test isolation
+- All 45 backend tests pass (10 new repo tests + 18 shared schema + 3 health + 4 server + 10 routes)
+- Backend lint passes cleanly; TypeScript type-check passes for all backend code
+- Pre-existing issue: `shared/schemas/todo.test.ts` has vitest type resolution issue in tsc (unrelated to this story)
+
+### Change Log
+- 2026-04-29: Created repository integration test suite — 10 tests covering findAll, create, findById, update, remove, and data isolation
 
 ### File List
+| Action | Path |
+|--------|------|
+| CREATE | `backend/src/repositories/todos.repository.test.ts` |
