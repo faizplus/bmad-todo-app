@@ -59,7 +59,7 @@ development_status:
   # Epic 3: Frontend UI & Core Interactions
   epic-3: in-progress
   3-1-api-client-todo-context-provider: done
-  3-2-todo-list-empty-loading-error-states: ready-for-dev
+  3-2-todo-list-empty-loading-error-states: review
   3-3-add-todo-with-input-field: ready-for-dev
   3-4-toggle-delete-with-optimistic-updates: ready-for-dev
   3-5-card-elevated-layout-design-system: ready-for-dev
