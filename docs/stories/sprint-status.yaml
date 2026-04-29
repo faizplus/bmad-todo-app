@@ -72,3 +72,12 @@ development_status:
   4-3-semantic-html-screen-reader-support: done
   4-4-playwright-e2e-test-suite: done
   epic-4-retrospective: optional
+
+  # Epic 5: Quality Assurance, Documentation & Framework Comparison
+  epic-5: backlog
+  5-1-test-coverage-validation-reporting: backlog
+  5-2-accessibility-audit-wcag-compliance: backlog
+  5-3-project-readme-setup-documentation: backlog
+  5-4-ai-integration-log: backlog
+  5-5-framework-comparison-document: backlog
+  epic-5-retrospective: optional

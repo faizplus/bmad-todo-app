@@ -140,13 +140,13 @@ From Architecture document:
 | FR17 | 2 | Zod validation at API boundary |
 | FR18 | 2 | Proper HTTP status codes |
 | FR19 | 2 | Health check endpoint |
-| FR20 | 1 | `docker compose up` starts everything |
+| FR20 | 1, 5 | `docker compose up` starts everything |
 | FR21 | 1 | `.env` / `.env.example` config |
 | FR22 | 1 | Docker container health checks |
 | FR23 | 1 | Logs via `docker compose logs` |
-| FR24 | 4 | Keyboard navigation for all actions |
-| FR25 | 4 | Visible focus indicators |
-| FR26 | 4 | Semantic HTML + form labeling |
+| FR24 | 4, 5 | Keyboard navigation for all actions |
+| FR25 | 4, 5 | Visible focus indicators |
+| FR26 | 4, 5 | Semantic HTML + form labeling |
 | FR27 | 3 | Manual retry on fetch failure |
 | FR28 | 3 | Optimistic UI + revert on failure |
 | FR29 | 2 | Stable ordering (creation time, newest last) |
@@ -571,3 +571,106 @@ So that regressions are caught automatically before deployment.
 **And** tests do NOT use `data-testid` unless no accessible selector exists
 **And** each test is independent (clean database state via API call or DB reset before each)
 **And** test results output in both console and HTML report formats
+
+---
+
+## Epic 5: Quality Assurance, Documentation & Framework Comparison
+
+Developer has validated test coverage meets thresholds, accessibility is audited with zero critical violations, project documentation is complete with setup instructions and AI integration log, and a framework comparison document demonstrates alternative technology evaluation.
+
+**FRs:** FR20, FR24-FR26
+**NFRs:** NFR10, NFR18, NFR19, NFR20
+**PRD Deliverables:** QA Reports, Documentation section
+
+### Story 5.1: Test Coverage Validation & Reporting
+
+As a developer,
+I want to run coverage reports and verify ≥70% meaningful coverage across backend and frontend,
+So that I can prove the test suite is comprehensive and identify untested critical paths.
+
+**Acceptance Criteria:**
+
+**Given** the test suite is configured with Vitest
+**When** I run `npm run test:coverage` in both `frontend/` and `backend/`
+**Then** Vitest generates coverage reports (lcov + text summary)
+**And** backend coverage is ≥75% for route handlers and repository logic
+**And** frontend coverage is ≥60% for components and service layer
+**And** overall project coverage is ≥70%
+**And** coverage scripts are added to root `package.json`
+**And** uncovered critical paths are identified and tests added to fill gaps
+**And** trivial/padding tests are NOT added — only meaningful coverage
+
+### Story 5.2: Accessibility Audit & WCAG Compliance
+
+As a QA engineer,
+I want to run automated accessibility audits and confirm zero critical WCAG AA violations,
+So that the application is usable by people with disabilities.
+
+**Acceptance Criteria:**
+
+**Given** the app is running in a browser
+**When** I run axe-core via Playwright
+**Then** zero critical or serious WCAG 2.1 AA violations are reported
+**And** color contrast ratios meet 4.5:1 for normal text and 3:1 for large text
+**And** all form inputs have associated labels
+**And** all interactive elements are keyboard accessible
+**And** an accessibility audit E2E test exists in `e2e/tests/` that runs axe-core
+**And** any violations found are fixed in the source code
+**And** audit results are documented (pass/fail summary)
+
+### Story 5.3: Project README & Setup Documentation
+
+As a new developer,
+I want a comprehensive root README with setup instructions and project overview,
+So that I can understand and run the project within 10 minutes.
+
+**Acceptance Criteria:**
+
+**Given** a developer clones the repository
+**When** they read the root `README.md`
+**Then** they find: project overview, tech stack summary, prerequisites (Node 20+, Docker)
+**And** setup instructions: `cp .env.example .env && docker compose up`
+**And** development workflow: how to run frontend/backend individually, how to run tests
+**And** project structure explanation (frontend/, backend/, shared/, e2e/, docs/)
+**And** available npm scripts documented
+**And** link to architecture docs and PRD for deeper context
+**And** the README replaces the boilerplate Vite README in `frontend/`
+
+### Story 5.4: AI Integration Log
+
+As a project evaluator,
+I want documentation of how AI assisted the development process,
+So that I can understand the AI-human collaboration patterns and their effectiveness.
+
+**Acceptance Criteria:**
+
+**Given** the project is complete
+**When** I read `docs/ai-integration-log.md`
+**Then** I find documented entries covering:
+  - Which development tasks used AI assistance and which prompts were effective
+  - MCP server usage (if any) — which servers, how they helped
+  - Test generation — what AI created, what it missed, what required human correction
+  - Debugging with AI — specific cases where AI helped resolve issues
+  - Limitations encountered — where human expertise was critical
+  - How the BMAD method guided the implementation process
+**And** entries are honest and specific (not generic platitudes)
+**And** the log demonstrates reflective practice, not just a task list
+
+### Story 5.5: Framework Comparison Document
+
+As a project evaluator,
+I want a framework comparison document evaluating alternative technology choices,
+So that I can understand why the chosen stack was selected over alternatives.
+
+**Acceptance Criteria:**
+
+**Given** the project uses React/Vite, Fastify, and PostgreSQL
+**When** I read `docs/framework-comparison.md`
+**Then** I find comparison of at least 2 alternatives per layer:
+  - Frontend: React vs Vue vs Svelte (or similar)
+  - Backend: Fastify vs Express vs Hono (or similar)
+  - Database: PostgreSQL vs SQLite vs MongoDB (or similar)
+**And** each comparison includes: performance characteristics, developer experience, ecosystem maturity, suitability for this project
+**And** a clear rationale explains why the chosen stack was selected
+**And** trade-offs of the chosen approach are honestly documented
+**And** the document is concise (not a 20-page research paper)
