@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bmad-todo-app — Design Directions</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f0f3;
+    color: #1c2024;
+    padding: 32px 16px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1c2024;
+  }
+  .subtitle {
+    text-align: center;
+    color: #60646c;
+    font-size: 15px;
+    margin-bottom: 40px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .direction {
+    background: #e8e8ec;
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+  }
+  .direction-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #60646c;
+    margin-bottom: 6px;
+  }
+  .direction-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1c2024;
+    margin-bottom: 4px;
+  }
+  .direction-desc {
+    font-size: 13px;
+    color: #60646c;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  /* === Mockup Frames === */
+  .mockup-frame {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  /* ===================== */
+  /* DIRECTION A: CLEAN MINIMAL */
+  /* ===================== */
+  .dir-a {
+    background: #ffffff;
+    padding: 48px 24px 24px;
+    min-height: 480px;
+  }
+  .dir-a .app-title {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1c2024;
+    margin-bottom: 24px;
+  }
+  .dir-a .input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .dir-a .input-row input {
+    flex: 1;
+    border: 1.5px solid #d9d9e0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: #1c2024;
+    outline: none;
+    font-family: inherit;
+    background: #fff;
+  }
+  .dir-a .input-row input::placeholder { color: #b0b4ba; }
+  .dir-a .input-row input:focus { border-color: #3e63dd; box-shadow: 0 0 0 2px rgba(62,99,221,0.15); }
+  .dir-a .input-row button {
+    background: #3e63dd;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .dir-a .todo-list { list-style: none; }
+  .dir-a .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f3;
+  }
+  .dir-a .todo-item:last-child { border-bottom: none; }
+  .dir-a .checkbox {
+    width: 20px; height: 20px;
+    border: 2px solid #d9d9e0;
+    border-radius: 4px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .dir-a .checkbox.checked {
+    background: #3e63dd;
+    border-color: #3e63dd;
+    position: relative;
+  }
+  .dir-a .checkbox.checked::after {
+    content: '✓';
+    color: #fff;
+    font-size: 13px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .dir-a .todo-text { flex: 1; font-size: 15px; color: #1c2024; }
+  .dir-a .todo-text.completed { text-decoration: line-through; opacity: 0.5; }
+  .dir-a .delete-btn {
+    background: none; border: none; color: #b0b4ba; cursor: pointer; font-size: 18px; padding: 4px 8px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .dir-a .todo-item:hover .delete-btn { opacity: 1; }
+
+  /* ===================== */
+  /* DIRECTION B: CARD ELEVATED */
+  /* ===================== */
+  .dir-b {
+    background: #f8f8fa;
+    padding: 48px 24px 24px;
+    min-height: 480px;
+  }
+  .dir-b .app-title {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1c2024;
+    margin-bottom: 24px;
+  }
+  .dir-b .input-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .dir-b .input-card input {
+    width: 100%;
+    border: none;
+    font-size: 15px;
+    color: #1c2024;
+    outline: none;
+    font-family: inherit;
+    background: transparent;
+  }
+  .dir-b .input-card input::placeholder { color: #b0b4ba; }
+  .dir-b .todo-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .dir-b .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .dir-b .checkbox {
+    width: 22px; height: 22px;
+    border: 2px solid #d9d9e0;
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .dir-b .checkbox.checked {
+    background: #3e63dd;
+    border-color: #3e63dd;
+    position: relative;
+  }
+  .dir-b .checkbox.checked::after {
+    content: '✓';
+    color: #fff;
+    font-size: 13px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .dir-b .todo-text { flex: 1; font-size: 15px; color: #1c2024; }
+  .dir-b .todo-text.completed { text-decoration: line-through; opacity: 0.5; }
+  .dir-b .delete-btn {
+    background: none; border: none; color: #b0b4ba; cursor: pointer; font-size: 18px; padding: 4px 8px;
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .dir-b .todo-item:hover .delete-btn { opacity: 1; }
+
+  /* ===================== */
+  /* DIRECTION C: TIGHT & DENSE */
+  /* ===================== */
+  .dir-c {
+    background: #ffffff;
+    padding: 40px 20px 20px;
+    min-height: 480px;
+  }
+  .dir-c .app-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #60646c;
+    margin-bottom: 20px;
+  }
+  .dir-c .input-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3e63dd;
+    padding-bottom: 8px;
+  }
+  .dir-c .input-row input {
+    flex: 1;
+    border: none;
+    font-size: 15px;
+    color: #1c2024;
+    outline: none;
+    font-family: inherit;
+    background: transparent;
+  }
+  .dir-c .input-row input::placeholder { color: #b0b4ba; }
+  .dir-c .todo-list { list-style: none; }
+  .dir-c .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f3;
+  }
+  .dir-c .checkbox {
+    width: 16px; height: 16px;
+    border: 1.5px solid #b0b4ba;
+    border-radius: 3px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .dir-c .checkbox.checked {
+    background: #3e63dd;
+    border-color: #3e63dd;
+    position: relative;
+  }
+  .dir-c .checkbox.checked::after {
+    content: '✓';
+    color: #fff;
+    font-size: 11px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .dir-c .todo-text { flex: 1; font-size: 14px; color: #1c2024; }
+  .dir-c .todo-text.completed { text-decoration: line-through; opacity: 0.45; }
+  .dir-c .delete-btn {
+    background: none; border: none; color: #b0b4ba; cursor: pointer; font-size: 14px; padding: 2px 6px;
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .dir-c .todo-item:hover .delete-btn { opacity: 1; }
+
+  /* ===================== */
+  /* DIRECTION D: WARM & FRIENDLY */
+  /* ===================== */
+  .dir-d {
+    background: #fefdfb;
+    padding: 48px 24px 24px;
+    min-height: 480px;
+  }
+  .dir-d .app-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: #1c2024;
+    margin-bottom: 6px;
+  }
+  .dir-d .app-subtitle {
+    font-size: 14px;
+    color: #80838d;
+    margin-bottom: 24px;
+  }
+  .dir-d .input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .dir-d .input-row input {
+    flex: 1;
+    border: 1.5px solid #e0ddd8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: #1c2024;
+    outline: none;
+    font-family: inherit;
+    background: #fff;
+  }
+  .dir-d .input-row input::placeholder { color: #b5b2ab; }
+  .dir-d .input-row input:focus { border-color: #3e63dd; box-shadow: 0 0 0 2px rgba(62,99,221,0.12); }
+  .dir-d .input-row button {
+    background: #3e63dd;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .dir-d .todo-list { list-style: none; }
+  .dir-d .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0eeea;
+  }
+  .dir-d .checkbox {
+    width: 22px; height: 22px;
+    border: 2px solid #d9d5ce;
+    border-radius: 6px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .dir-d .checkbox.checked {
+    background: #3e63dd;
+    border-color: #3e63dd;
+    position: relative;
+  }
+  .dir-d .checkbox.checked::after {
+    content: '✓';
+    color: #fff;
+    font-size: 14px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .dir-d .todo-text { flex: 1; font-size: 15px; color: #1c2024; }
+  .dir-d .todo-text.completed { text-decoration: line-through; opacity: 0.5; }
+  .dir-d .delete-btn {
+    background: none; border: none; color: #d9d5ce; cursor: pointer; font-size: 18px; padding: 4px 8px;
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .dir-d .todo-item:hover .delete-btn { opacity: 1; }
+
+  /* ===================== */
+  /* DIRECTION E: BORDERLESS / ULTRA-MINIMAL */
+  /* ===================== */
+  .dir-e {
+    background: #ffffff;
+    padding: 48px 24px 24px;
+    min-height: 480px;
+  }
+  .dir-e .app-title {
+    font-size: 22px;
+    font-weight: 400;
+    color: #1c2024;
+    margin-bottom: 28px;
+  }
+  .dir-e .input-row {
+    margin-bottom: 32px;
+  }
+  .dir-e .input-row input {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid #e0e0e5;
+    padding: 10px 0;
+    font-size: 15px;
+    color: #1c2024;
+    outline: none;
+    font-family: inherit;
+    background: transparent;
+    border-radius: 0;
+  }
+  .dir-e .input-row input::placeholder { color: #b0b4ba; }
+  .dir-e .input-row input:focus { border-bottom-color: #3e63dd; }
+  .dir-e .todo-list { list-style: none; }
+  .dir-e .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 0;
+  }
+  .dir-e .checkbox {
+    width: 18px; height: 18px;
+    border: 1.5px solid #c0c4cc;
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .dir-e .checkbox.checked {
+    background: #3e63dd;
+    border-color: #3e63dd;
+    position: relative;
+  }
+  .dir-e .checkbox.checked::after {
+    content: '✓';
+    color: #fff;
+    font-size: 12px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .dir-e .todo-text { flex: 1; font-size: 15px; color: #1c2024; }
+  .dir-e .todo-text.completed { text-decoration: line-through; opacity: 0.4; }
+  .dir-e .delete-btn {
+    background: none; border: none; color: #c0c4cc; cursor: pointer; font-size: 16px; padding: 4px 8px;
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .dir-e .todo-item:hover .delete-btn { opacity: 1; }
+
+  /* ===================== */
+  /* DIRECTION F: CONTAINED / APP-LIKE */
+  /* ===================== */
+  .dir-f-outer {
+    background: #eeeef1;
+    padding: 40px 24px 24px;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .dir-f {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 440px;
+  }
+  .dir-f .app-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1c2024;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .dir-f .input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .dir-f .input-row input {
+    flex: 1;
+    border: 1.5px solid #d9d9e0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #1c2024;
+    outline: none;
+    font-family: inherit;
+    background: #f8f8fa;
+  }
+  .dir-f .input-row input::placeholder { color: #b0b4ba; }
+  .dir-f .input-row input:focus { border-color: #3e63dd; background: #fff; }
+  .dir-f .input-row button {
+    background: #3e63dd;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .dir-f .todo-list { list-style: none; }
+  .dir-f .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 8px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    transition: background 0.12s;
+  }
+  .dir-f .todo-item:hover { background: #f8f8fa; }
+  .dir-f .checkbox {
+    width: 20px; height: 20px;
+    border: 2px solid #d9d9e0;
+    border-radius: 5px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .dir-f .checkbox.checked {
+    background: #3e63dd;
+    border-color: #3e63dd;
+    position: relative;
+  }
+  .dir-f .checkbox.checked::after {
+    content: '✓';
+    color: #fff;
+    font-size: 13px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .dir-f .todo-text { flex: 1; font-size: 14px; color: #1c2024; }
+  .dir-f .todo-text.completed { text-decoration: line-through; opacity: 0.5; }
+  .dir-f .delete-btn {
+    background: none; border: none; color: #b0b4ba; cursor: pointer; font-size: 16px; padding: 4px 8px;
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .dir-f .todo-item:hover .delete-btn { opacity: 1; }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: #80838d;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .empty-state .empty-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+    opacity: 0.5;
+  }
+
+  /* Error state */
+  .error-msg {
+    color: #e5484d;
+    font-size: 13px;
+    padding: 8px 0 4px;
+  }
+</style>
+</head>
+<body>
+
+<h1>bmad-todo-app — Design Directions</h1>
+<p class="subtitle">Explore visual approaches. Hover items to see delete affordance. Compare density, warmth, and structure.</p>
+
+<div class="grid">
+
+  <!-- DIRECTION A -->
+  <div class="direction">
+    <div class="direction-label">Direction A</div>
+    <div class="direction-title">Clean Minimal</div>
+    <div class="direction-desc">Flat, no elevation. Bordered input with explicit Add button. Line-separated items. Square checkboxes. Classic and predictable.</div>
+    <div class="mockup-frame">
+      <div class="dir-a">
+        <div class="app-title">Todos</div>
+        <div class="input-row">
+          <input type="text" placeholder="What do you need to do?" readonly>
+          <button>Add</button>
+        </div>
+        <ul class="todo-list">
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Finish client proposal</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox checked"></div><span class="todo-text completed">Buy groceries</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Schedule dentist appointment</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Review pull request</span><button class="delete-btn">✕</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTION B -->
+  <div class="direction">
+    <div class="direction-label">Direction B</div>
+    <div class="direction-title">Card Elevated</div>
+    <div class="direction-desc">Each item is a card with subtle shadow. Gray page background. Borderless input in its own card. Round checkboxes. Feels modern and tactile.</div>
+    <div class="mockup-frame">
+      <div class="dir-b">
+        <div class="app-title">Todos</div>
+        <div class="input-card">
+          <input type="text" placeholder="What do you need to do?" readonly>
+        </div>
+        <ul class="todo-list">
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Finish client proposal</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox checked"></div><span class="todo-text completed">Buy groceries</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Schedule dentist appointment</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Review pull request</span><button class="delete-btn">✕</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTION C -->
+  <div class="direction">
+    <div class="direction-label">Direction C</div>
+    <div class="direction-title">Tight & Dense</div>
+    <div class="direction-desc">Compact spacing, smaller type, underline input. Uppercase label header. Maximum information density. Efficiency-first feel.</div>
+    <div class="mockup-frame">
+      <div class="dir-c">
+        <div class="app-title">Todos</div>
+        <div class="input-row">
+          <input type="text" placeholder="Add a new task..." readonly>
+        </div>
+        <ul class="todo-list">
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Finish client proposal</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox checked"></div><span class="todo-text completed">Buy groceries</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Schedule dentist appointment</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Review pull request</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Update project documentation</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox checked"></div><span class="todo-text completed">Send invoice</span><button class="delete-btn">✕</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTION D -->
+  <div class="direction">
+    <div class="direction-label">Direction D</div>
+    <div class="direction-title">Warm & Friendly</div>
+    <div class="direction-desc">Warm off-white background, rounded corners, "+" button. Subtitle text for warmth. Soft borders. Inviting and approachable.</div>
+    <div class="mockup-frame">
+      <div class="dir-d">
+        <div class="app-title">Todos</div>
+        <div class="app-subtitle">What do you need to get done?</div>
+        <div class="input-row">
+          <input type="text" placeholder="Add a task..." readonly>
+          <button>+</button>
+        </div>
+        <ul class="todo-list">
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Finish client proposal</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox checked"></div><span class="todo-text completed">Buy groceries</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Schedule dentist appointment</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Review pull request</span><button class="delete-btn">✕</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTION E -->
+  <div class="direction">
+    <div class="direction-label">Direction E</div>
+    <div class="direction-title">Ultra-Minimal</div>
+    <div class="direction-desc">No borders, no cards, no button. Underline input only. Round checkboxes, no item separators. Maximum whitespace. Feels like a text editor.</div>
+    <div class="mockup-frame">
+      <div class="dir-e">
+        <div class="app-title">Todos</div>
+        <div class="input-row">
+          <input type="text" placeholder="What do you need to do?" readonly>
+        </div>
+        <ul class="todo-list">
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Finish client proposal</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox checked"></div><span class="todo-text completed">Buy groceries</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Schedule dentist appointment</span><button class="delete-btn">✕</button></li>
+          <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Review pull request</span><button class="delete-btn">✕</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTION F -->
+  <div class="direction">
+    <div class="direction-label">Direction F</div>
+    <div class="direction-title">Contained App</div>
+    <div class="direction-desc">Card container on a gray background. Centered, app-like feel. Hover highlights on items. Input with gray fill. Feels like a native utility app.</div>
+    <div class="mockup-frame">
+      <div class="dir-f-outer">
+        <div class="dir-f">
+          <div class="app-title">Todos</div>
+          <div class="input-row">
+            <input type="text" placeholder="What do you need to do?" readonly>
+            <button>Add</button>
+          </div>
+          <ul class="todo-list">
+            <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Finish client proposal</span><button class="delete-btn">✕</button></li>
+            <li class="todo-item"><div class="checkbox checked"></div><span class="todo-text completed">Buy groceries</span><button class="delete-btn">✕</button></li>
+            <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Schedule dentist appointment</span><button class="delete-btn">✕</button></li>
+            <li class="todo-item"><div class="checkbox"></div><span class="todo-text">Review pull request</span><button class="delete-btn">✕</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
