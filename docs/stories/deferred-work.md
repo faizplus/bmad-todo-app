@@ -1,5 +1,9 @@
 # Deferred Work
 
+## Deferred from: code review of 3-5-card-elevated-layout-design-system (2026-04-30)
+
+- Non-null assertion on `document.getElementById('root')!` in main.tsx — pre-existing from project scaffold; crashes if root element missing from HTML
+
 ## Deferred from: code review of 3-4-toggle-delete-with-optimistic-updates (2026-04-29)
 
 - Tests don't verify optimistic rollback visual state — rollback tested at context layer; visual verification is e2e scope (story 4-4)

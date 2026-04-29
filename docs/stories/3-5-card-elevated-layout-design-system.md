@@ -1,6 +1,6 @@
 # Story 3.5: Card Elevated Layout & Design System
 
-Status: review
+Status: done
 
 ## Story
 
@@ -383,3 +383,6 @@ No issues encountered.
 - frontend/src/App.module.css (CREATED — card elevation, centering, spacing, mobile responsive)
 - frontend/src/App.css (DELETED — replaced by App.module.css)
 - frontend/src/App.test.tsx (UPDATED — Theme wrapper, new heading assertions)
+
+### Review Findings
+- [x] [Review][Defer] Non-null assertion on getElementById('root') [frontend/src/main.tsx:11] — deferred, pre-existing

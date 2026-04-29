@@ -62,7 +62,7 @@ development_status:
   3-2-todo-list-empty-loading-error-states: done
   3-3-add-todo-with-input-field: done
   3-4-toggle-delete-with-optimistic-updates: done
-  3-5-card-elevated-layout-design-system: review
+  3-5-card-elevated-layout-design-system: done
   epic-3-retrospective: optional
 
   # Epic 4: Accessibility, Responsiveness & E2E Testing
