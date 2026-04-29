@@ -10,6 +10,7 @@
     "test:frontend": "cd frontend && npm test",
     "test:backend": "cd backend && npm test",
     "test": "npm run test:frontend && npm run test:backend",
+    "test:e2e": "cd e2e && npm test",
     "lint:frontend": "cd frontend && npm run lint",
     "lint:backend": "cd backend && npm run lint",
     "lint": "npm run lint:frontend && npm run lint:backend",

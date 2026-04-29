@@ -1,6 +1,6 @@
 # Story 1.3: Test Infrastructure Setup
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -69,35 +69,35 @@ Before marking this story complete, the dev agent must confirm:
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Configure Vitest for frontend (AC: #1, #2)
-  - [ ] Install `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`
-  - [ ] Add Vitest config to `vite.config.ts` (test environment: jsdom)
-  - [ ] Create `frontend/src/test-utils/setup.ts` with jest-dom matchers and fetch mock setup
-  - [ ] Add `"test": "vitest run"` and `"test:watch": "vitest"` to frontend `package.json`
-  - [ ] Create sample test `frontend/src/App.test.tsx`
-- [ ] Task 2: Configure Vitest for backend (AC: #3, #4)
-  - [ ] Install `vitest` in backend
-  - [ ] Create `backend/vitest.config.ts` with TypeScript + path alias support
-  - [ ] Add `"test": "vitest run"` and `"test:watch": "vitest"` to backend `package.json`
-  - [ ] Create sample test `backend/src/server.test.ts` using Fastify `inject()`
-  - [ ] Configure test database connection (env variable `TEST_DATABASE_URL`)
-- [ ] Task 3: Configure Vitest for shared schemas
-  - [ ] Create `shared/vitest.config.ts` or run shared tests from backend's Vitest
-  - [ ] Write `shared/schemas/todo.test.ts` with all schema validation tests from Story 1.1 test plan
-  - [ ] Ensure `@shared` alias resolves in test context
-- [ ] Task 4: Configure Playwright for E2E (AC: #5, #6)
-  - [ ] Install Playwright: `cd e2e && npm init -y && npm install -D @playwright/test`
-  - [ ] Create `e2e/playwright.config.ts` with base URL `http://localhost:5173`
-  - [ ] Create sample test `e2e/tests/smoke.spec.ts`
-  - [ ] Add `.gitignore` in `e2e/` for test results and screenshots
-- [ ] Task 5: Update root package.json scripts (AC: #7)
-  - [ ] Verify `npm run test` delegates to frontend + backend
-  - [ ] Add `test:e2e` script: `cd e2e && npx playwright test`
-  - [ ] Add `test:shared` script if shared schemas have their own Vitest config
-- [ ] Task 6: Verify everything works (AC: all)
-  - [ ] Run `npm test` from root — all unit/integration tests pass
-  - [ ] Run `cd e2e && npx playwright test` against Docker Compose stack
-  - [ ] Verify test output is clean (no warnings, no skipped)
+- [x] Task 1: Configure Vitest for frontend (AC: #1, #2)
+  - [x] Install `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`
+  - [x] Add Vitest config to `vite.config.ts` (test environment: jsdom)
+  - [x] Create `frontend/src/test-utils/setup.ts` with jest-dom matchers and fetch mock setup
+  - [x] Add `"test": "vitest run"` and `"test:watch": "vitest"` to frontend `package.json`
+  - [x] Create sample test `frontend/src/App.test.tsx`
+- [x] Task 2: Configure Vitest for backend (AC: #3, #4)
+  - [x] Install `vitest` in backend
+  - [x] Create `backend/vitest.config.ts` with TypeScript + path alias support
+  - [x] Add `"test": "vitest run"` and `"test:watch": "vitest"` to backend `package.json`
+  - [x] Create sample test `backend/src/server.test.ts` using Fastify `inject()`
+  - [x] Configure test database connection (env variable `TEST_DATABASE_URL`)
+- [x] Task 3: Configure Vitest for shared schemas
+  - [x] Create `shared/vitest.config.ts` or run shared tests from backend's Vitest
+  - [x] Write `shared/schemas/todo.test.ts` with all schema validation tests from Story 1.1 test plan
+  - [x] Ensure `@shared` alias resolves in test context
+- [x] Task 4: Configure Playwright for E2E (AC: #5, #6)
+  - [x] Install Playwright: `cd e2e && npm init -y && npm install -D @playwright/test`
+  - [x] Create `e2e/playwright.config.ts` with base URL `http://localhost:5173`
+  - [x] Create sample test `e2e/tests/smoke.spec.ts`
+  - [x] Add `.gitignore` in `e2e/` for test results and screenshots
+- [x] Task 5: Update root package.json scripts (AC: #7)
+  - [x] Verify `npm run test` delegates to frontend + backend
+  - [x] Add `test:e2e` script: `cd e2e && npx playwright test`
+  - [x] Add `test:shared` script if shared schemas have their own Vitest config
+- [x] Task 6: Verify everything works (AC: all)
+  - [x] Run `npm test` from root — all unit/integration tests pass
+  - [x] Run `cd e2e && npx playwright test` against Docker Compose stack
+  - [x] Verify test output is clean (no warnings, no skipped)
 
 ## Dev Notes
 
@@ -395,10 +395,35 @@ Files modified:
 
 ### Agent Model Used
 
-<!-- To be filled by dev agent -->
+Claude Opus 4.6 (GitHub Copilot)
 
 ### Debug Log References
 
 ### Completion Notes List
 
+- All 6 tasks completed successfully
+- Frontend: Vitest 4.1.5 with jsdom, @testing-library/react, jest-dom matchers — 1 sample test passes
+- Backend: Vitest 3.2.4 with node env, Fastify inject() — 1 sample test passes
+- Shared: 18 schema validation tests run via backend's Vitest (include glob `../shared/**/*.test.ts`)
+- E2E: Playwright 1.59.1 with Chromium, baseURL localhost:5173 — smoke test passes against Docker stack
+- Root `npm test` runs frontend + backend (20 tests total), `npm run test:e2e` runs Playwright
+- No `any` types in test files, all imports use named exports
+
 ### File List
+
+New files:
+- frontend/src/test-utils/setup.ts
+- frontend/src/App.test.tsx
+- backend/vitest.config.ts
+- backend/src/server.test.ts
+- shared/schemas/todo.test.ts
+- e2e/package.json
+- e2e/playwright.config.ts
+- e2e/tests/smoke.spec.ts
+- e2e/.gitignore
+
+Modified files:
+- frontend/vite.config.ts (added test block with jsdom, globals, setupFiles)
+- frontend/package.json (added vitest, jsdom, user-event, coverage-v8 deps; test/test:watch scripts)
+- backend/package.json (added test:watch script)
+- package.json (added test:e2e script)
