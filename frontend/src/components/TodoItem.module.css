@@ -1,0 +1,92 @@
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 150ms ease-out;
+}
+
+.completed {
+  opacity: 0.5;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--slate-6);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 150ms ease-out;
+  padding: 0;
+}
+
+.checkbox:focus-visible {
+  outline: 2px solid var(--indigo-9);
+  outline-offset: 2px;
+}
+
+.checkboxChecked {
+  background: var(--indigo-9);
+  border-color: var(--indigo-9);
+}
+
+.checkmark {
+  color: white;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--slate-12);
+  transition: all 150ms ease-out;
+}
+
+.textCompleted {
+  text-decoration: line-through;
+  color: var(--slate-9);
+}
+
+.deleteButton {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--slate-9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deleteButton:hover {
+  color: var(--red-9);
+}
+
+.deleteButton:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--indigo-9);
+  outline-offset: 2px;
+}
+
+.card:hover .deleteButton {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .deleteButton {
+    opacity: 1;
+  }
+}

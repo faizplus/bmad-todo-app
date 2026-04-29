@@ -1,5 +1,12 @@
 # Deferred Work
 
+## Deferred from: code review of 3-2-todo-list-empty-loading-error-states (2026-04-29)
+
+- No per-item disabled state for rapid double-clicks — story 3-4 adds per-item pending/disabled tracking
+- Hard-coded `background: white` with no dark mode support — no dark mode requirement in current spec
+- No retry attempt limit or backoff on retry button — defensive concern, not in spec requirements
+- `aria-label` unbounded length for very long `todo.text` (up to 1000 chars) — low priority UX concern for screen readers
+
 ## Deferred from: code review of 3-1-api-client-todo-context-provider (2026-04-29)
 
 - Race condition: concurrent mutations use stale snapshots for rollback — Story 3-4 handles with pending tracking/button disabling

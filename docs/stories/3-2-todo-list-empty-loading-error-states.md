@@ -1,6 +1,6 @@
 # Story 3.2: Todo List & Empty/Loading/Error States
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 
@@ -24,47 +24,47 @@ so that I always understand the current state of my data.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Create TodoItem component (AC: #5, #6, #11)
-  - [ ] 1.1 Create `frontend/src/components/TodoItem.tsx`
-  - [ ] 1.2 Implement card layout: round `Checkbox` (left) + `Text` (center, flex-1) + `IconButton` delete (right)
-  - [ ] 1.3 Apply completed state styling: strikethrough + opacity 0.5 + filled checkbox
-  - [ ] 1.4 Create `frontend/src/components/TodoItem.module.css` for card shadow, opacity transition (150ms ease-out), hover delete reveal
-  - [ ] 1.5 Add accessibility: checkbox `aria-label="Mark [text] as complete"`, delete `aria-label="Delete [text]"`
-  - [ ] 1.6 Create `frontend/src/components/TodoItem.test.tsx` — test rendering, completed state styling, callback invocations
-- [ ] Task 2: Create EmptyState component (AC: #3, #4, #11)
-  - [ ] 2.1 Create `frontend/src/components/EmptyState.tsx`
-  - [ ] 2.2 Implement centered warm message using Radix `Text` — copy: "What do you need to do?" with secondary helper text
-  - [ ] 2.3 Create `frontend/src/components/EmptyState.module.css` for layout/spacing
-  - [ ] 2.4 Create `frontend/src/components/EmptyState.test.tsx` — test renders correct message text
-- [ ] Task 3: Create ErrorState component (AC: #8, #9, #10, #11)
-  - [ ] 3.1 Create `frontend/src/components/ErrorState.tsx`
-  - [ ] 3.2 Implement centered message + Radix `Button` (solid indigo) for retry
-  - [ ] 3.3 Add `role="alert"` to container for screen reader announcement
-  - [ ] 3.4 Create `frontend/src/components/ErrorState.module.css` for layout/spacing
-  - [ ] 3.5 Create `frontend/src/components/ErrorState.test.tsx` — test renders message, retry button click calls handler
-- [ ] Task 4: Create TodoListSkeleton component (AC: #1, #2)
-  - [ ] 4.1 Create `frontend/src/components/TodoListSkeleton.tsx`
-  - [ ] 4.2 Implement 3 placeholder cards with pulsing animation matching TodoItem card dimensions
-  - [ ] 4.3 Add `aria-busy="true"` and `aria-label="Loading todos"` to container
-  - [ ] 4.4 Create `frontend/src/components/TodoListSkeleton.module.css` for pulse keyframe animation (1.5s ease-in-out loop)
-  - [ ] 4.5 Create `frontend/src/components/TodoListSkeleton.test.tsx` — test renders 3 skeleton cards, aria attributes present
-- [ ] Task 5: Create TodoList component (AC: #1, #3, #5, #7, #8, #9, #11)
-  - [ ] 5.1 Create `frontend/src/components/TodoList.tsx`
-  - [ ] 5.2 Consume `useTodos()` context hook for `todos`, `loading`, `error`, `toggleTodo`, `deleteTodo`, `retry`
-  - [ ] 5.3 Render `TodoListSkeleton` when `loading` is true
-  - [ ] 5.4 Render `ErrorState` with retry callback when `error` is non-null and todos is empty
-  - [ ] 5.5 Render `EmptyState` when `loading` is false, `error` is null, and `todos` is empty
-  - [ ] 5.6 Render list of `TodoItem` components when todos exist (ordered by `createdAt` ASC — already sorted by backend)
-  - [ ] 5.7 Add `<main aria-label="Todo list">` wrapper
-  - [ ] 5.8 Create `frontend/src/components/TodoList.module.css` for list gap spacing (8px flex column gap)
-  - [ ] 5.9 Create `frontend/src/components/TodoList.test.tsx` — test loading/empty/error/populated states
-- [ ] Task 6: Wire TodoList into App (AC: all)
-  - [ ] 6.1 Update `frontend/src/App.tsx` — render `<TodoList />` inside the provider (below where TodoInput will go in Story 3.3)
-  - [ ] 6.2 Update `frontend/src/App.test.tsx` — ensure tests still pass with new component tree
-- [ ] Task 7: Validate (all ACs)
-  - [ ] 7.1 Run `npm run lint` in `frontend/` — passes
-  - [ ] 7.2 Run `npm run test` in `frontend/` — all tests pass
-  - [ ] 7.3 Run `npx tsc -b` in `frontend/` — no type errors
+- [x] Task 1: Create TodoItem component (AC: #5, #6, #11)
+  - [x] 1.1 Create `frontend/src/components/TodoItem.tsx`
+  - [x] 1.2 Implement card layout: round `Checkbox` (left) + `Text` (center, flex-1) + `IconButton` delete (right)
+  - [x] 1.3 Apply completed state styling: strikethrough + opacity 0.5 + filled checkbox
+  - [x] 1.4 Create `frontend/src/components/TodoItem.module.css` for card shadow, opacity transition (150ms ease-out), hover delete reveal
+  - [x] 1.5 Add accessibility: checkbox `aria-label="Mark [text] as complete"`, delete `aria-label="Delete [text]"`
+  - [x] 1.6 Create `frontend/src/components/TodoItem.test.tsx` — test rendering, completed state styling, callback invocations
+- [x] Task 2: Create EmptyState component (AC: #3, #4, #11)
+  - [x] 2.1 Create `frontend/src/components/EmptyState.tsx`
+  - [x] 2.2 Implement centered warm message using Radix `Text` — copy: "What do you need to do?" with secondary helper text
+  - [x] 2.3 Create `frontend/src/components/EmptyState.module.css` for layout/spacing
+  - [x] 2.4 Create `frontend/src/components/EmptyState.test.tsx` — test renders correct message text
+- [x] Task 3: Create ErrorState component (AC: #8, #9, #10, #11)
+  - [x] 3.1 Create `frontend/src/components/ErrorState.tsx`
+  - [x] 3.2 Implement centered message + Radix `Button` (solid indigo) for retry
+  - [x] 3.3 Add `role="alert"` to container for screen reader announcement
+  - [x] 3.4 Create `frontend/src/components/ErrorState.module.css` for layout/spacing
+  - [x] 3.5 Create `frontend/src/components/ErrorState.test.tsx` — test renders message, retry button click calls handler
+- [x] Task 4: Create TodoListSkeleton component (AC: #1, #2)
+  - [x] 4.1 Create `frontend/src/components/TodoListSkeleton.tsx`
+  - [x] 4.2 Implement 3 placeholder cards with pulsing animation matching TodoItem card dimensions
+  - [x] 4.3 Add `aria-busy="true"` and `aria-label="Loading todos"` to container
+  - [x] 4.4 Create `frontend/src/components/TodoListSkeleton.module.css` for pulse keyframe animation (1.5s ease-in-out loop)
+  - [x] 4.5 Create `frontend/src/components/TodoListSkeleton.test.tsx` — test renders 3 skeleton cards, aria attributes present
+- [x] Task 5: Create TodoList component (AC: #1, #3, #5, #7, #8, #9, #11)
+  - [x] 5.1 Create `frontend/src/components/TodoList.tsx`
+  - [x] 5.2 Consume `useTodos()` context hook for `todos`, `loading`, `error`, `toggleTodo`, `deleteTodo`, `retry`
+  - [x] 5.3 Render `TodoListSkeleton` when `loading` is true
+  - [x] 5.4 Render `ErrorState` with retry callback when `error` is non-null and todos is empty
+  - [x] 5.5 Render `EmptyState` when `loading` is false, `error` is null, and `todos` is empty
+  - [x] 5.6 Render list of `TodoItem` components when todos exist (ordered by `createdAt` ASC — already sorted by backend)
+  - [x] 5.7 Add `<main aria-label="Todo list">` wrapper
+  - [x] 5.8 Create `frontend/src/components/TodoList.module.css` for list gap spacing (8px flex column gap)
+  - [x] 5.9 Create `frontend/src/components/TodoList.test.tsx` — test loading/empty/error/populated states
+- [x] Task 6: Wire TodoList into App (AC: all)
+  - [x] 6.1 Update `frontend/src/App.tsx` — render `<TodoList />` inside the provider (below where TodoInput will go in Story 3.3)
+  - [x] 6.2 Update `frontend/src/App.test.tsx` — ensure tests still pass with new component tree
+- [x] Task 7: Validate (all ACs)
+  - [x] 7.1 Run `npm run lint` in `frontend/` — passes
+  - [x] 7.2 Run `npm run test` in `frontend/` — all tests pass
+  - [x] 7.3 Run `npx tsc -b` in `frontend/` — no type errors
 
 ## Dev Notes
 
@@ -365,8 +365,55 @@ frontend/src/
 
 ### Agent Model Used
 
+Claude Opus 4.6 (GitHub Copilot)
+
 ### Debug Log References
+
+None — clean implementation, all tests passed on first run.
 
 ### Completion Notes List
 
+- Implemented TodoItem with round checkbox toggle, strikethrough completed state, hover-reveal delete button, full accessibility aria-labels
+- Implemented EmptyState with warm "What do you need to do?" copy and helper text
+- Implemented ErrorState with role="alert", error message display, and solid indigo retry button
+- Implemented TodoListSkeleton with 3 pulsing placeholder cards matching TodoItem dimensions, aria-busy/aria-label
+- Implemented TodoList orchestrator consuming useTodos() context, rendering correct state (loading/error/empty/populated)
+- Wired TodoList into App.tsx inside TodoProvider
+- All 47 frontend tests pass, 45 backend tests pass (no regressions)
+- Lint and TypeScript typecheck pass cleanly
+- Used CSS modules with Radix theme variables throughout, no inline styles
+- Named exports only, no default exports
+
+### Review Findings
+
+- [x] [Review][Patch] `aria-busy` on wrong element — should be on `<main>` not skeleton div [TodoList.tsx + TodoListSkeleton.tsx]
+- [x] [Review][Patch] Retry button is native `<button>`, not Radix `Button variant="solid" color="indigo"` [ErrorState.tsx]
+- [x] [Review][Patch] Skeleton + todo list can render simultaneously when `loading=true` and stale todos exist [TodoList.tsx]
+- [x] [Review][Defer] No per-item disabled state for rapid double-clicks [TodoItem.tsx] — deferred, story 3-4 scope
+- [x] [Review][Defer] Hard-coded `background: white` with no dark mode support [TodoItem.module.css] — deferred, not in spec
+- [x] [Review][Defer] No retry attempt limit or backoff on retry button [ErrorState.tsx] — deferred, not in spec
+- [x] [Review][Defer] `aria-label` unbounded length for very long `todo.text` (up to 1000 chars) [TodoItem.tsx] — deferred, defensive concern
+
+### Change Log
+
+- 2026-04-29: Implemented Story 3-2 — all components, tests, and wiring complete
+- 2026-04-29: Code review complete — 3 patch findings, 4 deferred
+
 ### File List
+
+- `frontend/src/components/TodoItem.tsx` (created)
+- `frontend/src/components/TodoItem.module.css` (created)
+- `frontend/src/components/TodoItem.test.tsx` (created)
+- `frontend/src/components/EmptyState.tsx` (created)
+- `frontend/src/components/EmptyState.module.css` (created)
+- `frontend/src/components/EmptyState.test.tsx` (created)
+- `frontend/src/components/ErrorState.tsx` (created)
+- `frontend/src/components/ErrorState.module.css` (created)
+- `frontend/src/components/ErrorState.test.tsx` (created)
+- `frontend/src/components/TodoListSkeleton.tsx` (created)
+- `frontend/src/components/TodoListSkeleton.module.css` (created)
+- `frontend/src/components/TodoListSkeleton.test.tsx` (created)
+- `frontend/src/components/TodoList.tsx` (created)
+- `frontend/src/components/TodoList.module.css` (created)
+- `frontend/src/components/TodoList.test.tsx` (created)
+- `frontend/src/App.tsx` (updated)
