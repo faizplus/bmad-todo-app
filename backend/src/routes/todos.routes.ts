@@ -1,5 +1,5 @@
 import { createTodoSchema, updateTodoSchema } from '@shared/schemas/todo.js';
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 
 import * as todosRepository from '../repositories/todos.repository.js';
@@ -17,8 +17,8 @@ export const todosRoutes = async (fastify: FastifyInstance): Promise<void> => {
   fastify.post(
     '/todos',
     { schema: { body: createTodoSchema } },
-    async (request, reply) => {
-      const { text } = request.body as z.infer<typeof createTodoSchema>;
+    async (request: FastifyRequest<{ Body: z.infer<typeof createTodoSchema> }>, reply) => {
+      const { text } = request.body;
       const todo = await todosRepository.create(fastify.pg, text);
       return reply.status(201).send({ data: todo });
     },
@@ -27,9 +27,9 @@ export const todosRoutes = async (fastify: FastifyInstance): Promise<void> => {
   fastify.patch(
     '/todos/:id',
     { schema: { params: paramsSchema, body: updateTodoSchema } },
-    async (request, reply) => {
-      const { id } = request.params as z.infer<typeof paramsSchema>;
-      const body = request.body as z.infer<typeof updateTodoSchema>;
+    async (request: FastifyRequest<{ Params: z.infer<typeof paramsSchema>; Body: z.infer<typeof updateTodoSchema> }>, reply) => {
+      const { id } = request.params;
+      const body = request.body;
       const todo = await todosRepository.update(fastify.pg, id, body);
       if (!todo) {
         return reply.status(404).send({ error: 'Todo not found' });
@@ -41,8 +41,8 @@ export const todosRoutes = async (fastify: FastifyInstance): Promise<void> => {
   fastify.delete(
     '/todos/:id',
     { schema: { params: paramsSchema } },
-    async (request, reply) => {
-      const { id } = request.params as z.infer<typeof paramsSchema>;
+    async (request: FastifyRequest<{ Params: z.infer<typeof paramsSchema> }>, reply) => {
+      const { id } = request.params;
       const removed = await todosRepository.remove(fastify.pg, id);
       if (!removed) {
         return reply.status(404).send({ error: 'Todo not found' });

@@ -6,14 +6,14 @@ interface TodoRow {
   id: string;
   text: string;
   completed: boolean;
-  created_at: string;
+  created_at: Date;
 }
 
 const mapRow = (row: TodoRow): Todo => ({
   id: row.id,
   text: row.text,
   completed: row.completed,
-  createdAt: row.created_at,
+  createdAt: row.created_at.toISOString(),
 });
 
 export const findAll = async (pool: Pool): Promise<Todo[]> => {
@@ -37,6 +37,9 @@ export const create = async (pool: Pool, text: string): Promise<Todo> => {
   const result = await pool.query<TodoRow>(
     SQL`INSERT INTO todos (text) VALUES (${text}) RETURNING id, text, completed, created_at`,
   );
+  if (result.rows.length === 0) {
+    throw new Error('Failed to create todo: no rows returned');
+  }
   return mapRow(result.rows[0]);
 };
 

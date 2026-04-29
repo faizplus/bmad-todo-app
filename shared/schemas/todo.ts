@@ -8,7 +8,7 @@ export const todoSchema = z.object({
 });
 
 export const createTodoSchema = z.object({
-  text: z.string().trim().min(1),
+  text: z.string().trim().min(1).max(1000),
 });
 
 export const updateTodoSchema = z.object({

@@ -1,6 +1,6 @@
 # Story 2.2: Todo CRUD API with Validation
 
-Status: review
+Status: done
 
 ## Story
 
@@ -260,6 +260,19 @@ From Story 2.1 implementation:
 - [Source: docs/stories/2-1-health-check-api-skeleton.md#Review Findings] — Deferred: type provider, 404 handler
 - [Source: db/init.sql] — Table schema: id UUID, text TEXT, completed BOOLEAN, created_at TIMESTAMPTZ
 - [Source: db/init-test.sql] — Test database `bmad_todo_test` with same schema
+
+### Review Findings
+
+- [x] [Review][Patch] DATABASE_URL not validated on startup [backend/src/plugins/database.ts:13] — Pool created with undefined connectionString; first query fails with opaque error
+- [x] [Review][Patch] Route handlers use `as` type assertions instead of Zod type provider inference [backend/src/routes/todos.routes.ts:22-48] — Bypasses compile-time type safety that fastify-type-provider-zod provides
+- [x] [Review][Patch] `TodoRow.created_at` typed as `string` but node-postgres returns `Date` for TIMESTAMPTZ [backend/src/repositories/todos.repository.ts:9,16] — TypeScript type is a lie; works only because JSON.stringify calls Date.toJSON()
+- [x] [Review][Patch] `result.rows[0]` unguarded in `create()` [backend/src/repositories/todos.repository.ts:39] — If INSERT RETURNING yields zero rows, mapRow(undefined) produces garbage
+- [x] [Review][Patch] No max length on todo text field [shared/schemas/todo.ts:11] — Arbitrarily long text; storage and memory exhaustion risk
+- [x] [Review][Defer] GET /todos returns unbounded results (no pagination) [backend/src/routes/todos.routes.ts:12] — deferred, spec does not require pagination
+- [x] [Review][Defer] No response schemas defined; serializerCompiler configured but unused [backend/src/routes/todos.routes.ts] — deferred, future hardening
+- [x] [Review][Defer] No connection pool tuning (max, timeouts) [backend/src/plugins/database.ts] — deferred, pre-existing infra concern
+- [x] [Review][Defer] No startup connection health check [backend/src/plugins/database.ts] — deferred, pre-existing infra concern
+- [x] [Review][Defer] Hardcoded test database URL [backend/src/routes/todos.routes.test.ts:5] — deferred, pre-existing pattern
 
 ## Dev Agent Record
 

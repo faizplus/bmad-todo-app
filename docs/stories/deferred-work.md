@@ -1,5 +1,13 @@
 # Deferred Work
 
+## Deferred from: code review of 2-2-todo-crud-api-with-validation (2026-04-29)
+
+- GET /todos returns unbounded results (no pagination) — spec does not require pagination; revisit when data volume grows
+- No response schemas defined; serializerCompiler configured but unused — future hardening for contract enforcement and fast serialization
+- No connection pool tuning (max, timeouts) on pg.Pool — infra concern, defaults acceptable for MVP
+- No startup connection health check in database plugin — bad config won't surface until first request
+- Hardcoded test database URL in todos.routes.test.ts — should come from env var with fallback
+
 ## Deferred from: code review of 2-1-health-check-api-skeleton (2025-07-17)
 
 - CORS origin fallback leaks dev URL if CORS_ORIGIN env var unset in production (cors.ts:7) — defensive hardening, not in story scope
