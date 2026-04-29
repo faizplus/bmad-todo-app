@@ -214,4 +214,217 @@ describe('TodoList', () => {
     });
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
+
+  describe('Keyboard Navigation', () => {
+    const threeTodos = [
+      { id: '1', text: 'First', completed: false, createdAt: '2026-04-29T10:00:00.000Z' },
+      { id: '2', text: 'Second', completed: false, createdAt: '2026-04-29T11:00:00.000Z' },
+      { id: '3', text: 'Third', completed: true, createdAt: '2026-04-29T12:00:00.000Z' },
+    ];
+
+    it('Tab moves focus through checkbox and delete buttons in DOM order', async () => {
+      const user = userEvent.setup();
+      mockUseTodos.mockReturnValue({
+        ...baseMock,
+        todos: [
+          { id: '1', text: 'First', completed: false, createdAt: '2026-04-29T10:00:00.000Z' },
+          { id: '2', text: 'Second', completed: false, createdAt: '2026-04-29T11:00:00.000Z' },
+        ],
+      });
+      render(<TodoList />);
+
+      // Tab to first checkbox
+      await user.tab();
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Mark First as complete' })
+      );
+
+      // Tab to first delete
+      await user.tab();
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Delete First' })
+      );
+
+      // Tab to second checkbox
+      await user.tab();
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Mark Second as complete' })
+      );
+
+      // Tab to second delete
+      await user.tab();
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Delete Second' })
+      );
+    });
+
+    it('Shift+Tab moves focus backward', async () => {
+      const user = userEvent.setup();
+      mockUseTodos.mockReturnValue({
+        ...baseMock,
+        todos: [
+          { id: '1', text: 'First', completed: false, createdAt: '2026-04-29T10:00:00.000Z' },
+          { id: '2', text: 'Second', completed: false, createdAt: '2026-04-29T11:00:00.000Z' },
+        ],
+      });
+      render(<TodoList />);
+
+      // Tab forward to second checkbox
+      await user.tab();
+      await user.tab();
+      await user.tab();
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Mark Second as complete' })
+      );
+
+      // Shift+Tab back to first delete
+      await user.tab({ shift: true });
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Delete First' })
+      );
+    });
+
+    it('focus is not trapped — Tab moves past last element', async () => {
+      const user = userEvent.setup();
+      mockUseTodos.mockReturnValue({
+        ...baseMock,
+        todos: [
+          { id: '1', text: 'Only', completed: false, createdAt: '2026-04-29T10:00:00.000Z' },
+        ],
+      });
+      render(<TodoList />);
+
+      // Tab to checkbox
+      await user.tab();
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Mark Only as complete' })
+      );
+
+      // Tab to delete
+      await user.tab();
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Delete Only' })
+      );
+
+      // Tab past last element — focus leaves the component
+      await user.tab();
+      expect(document.activeElement).not.toBe(
+        screen.getByRole('button', { name: 'Delete Only' })
+      );
+    });
+
+    it('focus moves to next checkbox after deleting middle item', async () => {
+      const deleteTodo = vi.fn().mockResolvedValue(undefined);
+      mockUseTodos.mockReturnValue({
+        ...baseMock,
+        todos: threeTodos,
+        deleteTodo,
+      });
+      const { rerender } = render(<TodoList />);
+
+      // Focus the second delete button and activate it
+      const deleteBtn = screen.getByRole('button', { name: 'Delete Second' });
+      deleteBtn.focus();
+      deleteBtn.click();
+
+      await waitFor(() => {
+        expect(deleteTodo).toHaveBeenCalledWith('2');
+      });
+
+      // Simulate state update — remove the deleted todo
+      mockUseTodos.mockReturnValue({
+        ...baseMock,
+        todos: [threeTodos[0], threeTodos[2]],
+        deleteTodo,
+      });
+      rerender(<TodoList />);
+
+      await waitFor(() => {
+        expect(document.activeElement).toBe(
+          screen.getByRole('button', { name: 'Mark Third as incomplete' })
+        );
+      });
+    });
+
+    it('focus moves to input after deleting last item', async () => {
+      const deleteTodo = vi.fn().mockResolvedValue(undefined);
+      mockUseTodos.mockReturnValue({
+        ...baseMock,
+        todos: threeTodos,
+        deleteTodo,
+      });
+      const { rerender } = render(
+        <>
+          <input type="text" aria-label="New todo text" />
+          <TodoList />
+        </>
+      );
+
+      // Focus the third (last) delete button and activate it
+      const deleteBtn = screen.getByRole('button', { name: 'Delete Third' });
+      deleteBtn.focus();
+      deleteBtn.click();
+
+      await waitFor(() => {
+        expect(deleteTodo).toHaveBeenCalledWith('3');
+      });
+
+      // Simulate state update — remove the deleted todo
+      mockUseTodos.mockReturnValue({
+        ...baseMock,
+        todos: [threeTodos[0], threeTodos[1]],
+        deleteTodo,
+      });
+      rerender(
+        <>
+          <input type="text" aria-label="New todo text" />
+          <TodoList />
+        </>
+      );
+
+      await waitFor(() => {
+        expect(document.activeElement).toBe(
+          screen.getByRole('textbox', { name: 'New todo text' })
+        );
+      });
+    });
+
+    it('Enter key on checkbox triggers toggle', async () => {
+      const user = userEvent.setup();
+      const toggleTodo = vi.fn().mockResolvedValue(undefined);
+      mockUseTodos.mockReturnValue({
+        ...baseMock,
+        todos: [
+          { id: '1', text: 'Test', completed: false, createdAt: '2026-04-29T10:00:00.000Z' },
+        ],
+        toggleTodo,
+      });
+      render(<TodoList />);
+
+      const checkbox = screen.getByRole('button', { name: 'Mark Test as complete' });
+      checkbox.focus();
+      await user.keyboard('{Enter}');
+
+      expect(toggleTodo).toHaveBeenCalledWith('1', true);
+    });
+
+    it('Space key on delete button triggers delete', async () => {
+      const user = userEvent.setup();
+      const deleteTodo = vi.fn().mockResolvedValue(undefined);
+      mockUseTodos.mockReturnValue({
+        ...baseMock,
+        todos: [
+          { id: '1', text: 'Test', completed: false, createdAt: '2026-04-29T10:00:00.000Z' },
+        ],
+        deleteTodo,
+      });
+      render(<TodoList />);
+
+      const deleteBtn = screen.getByRole('button', { name: 'Delete Test' });
+      deleteBtn.focus();
+      await user.keyboard(' ');
+
+      expect(deleteTodo).toHaveBeenCalledWith('1');
+    });
+  });
 });

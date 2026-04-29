@@ -91,4 +91,46 @@ describe('TodoItem', () => {
     render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
+
+  describe('Keyboard Activation', () => {
+    it('Enter key on checkbox triggers onToggle', async () => {
+      const user = userEvent.setup();
+      const onToggle = vi.fn();
+      render(<TodoItem todo={activeTodo} onToggle={onToggle} onDelete={vi.fn()} />);
+      const checkbox = screen.getByRole('button', { name: 'Mark Buy groceries as complete' });
+      checkbox.focus();
+      await user.keyboard('{Enter}');
+      expect(onToggle).toHaveBeenCalledWith(activeTodo.id, true);
+    });
+
+    it('Space key on checkbox triggers onToggle', async () => {
+      const user = userEvent.setup();
+      const onToggle = vi.fn();
+      render(<TodoItem todo={activeTodo} onToggle={onToggle} onDelete={vi.fn()} />);
+      const checkbox = screen.getByRole('button', { name: 'Mark Buy groceries as complete' });
+      checkbox.focus();
+      await user.keyboard(' ');
+      expect(onToggle).toHaveBeenCalledWith(activeTodo.id, true);
+    });
+
+    it('Enter key on delete button triggers onDelete', async () => {
+      const user = userEvent.setup();
+      const onDelete = vi.fn();
+      render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={onDelete} />);
+      const deleteBtn = screen.getByRole('button', { name: 'Delete Buy groceries' });
+      deleteBtn.focus();
+      await user.keyboard('{Enter}');
+      expect(onDelete).toHaveBeenCalledWith(activeTodo.id);
+    });
+
+    it('Space key on delete button triggers onDelete', async () => {
+      const user = userEvent.setup();
+      const onDelete = vi.fn();
+      render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={onDelete} />);
+      const deleteBtn = screen.getByRole('button', { name: 'Delete Buy groceries' });
+      deleteBtn.focus();
+      await user.keyboard(' ');
+      expect(onDelete).toHaveBeenCalledWith(activeTodo.id);
+    });
+  });
 });
