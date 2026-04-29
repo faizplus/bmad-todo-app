@@ -107,7 +107,7 @@ describe('TodoContext', () => {
       });
 
       await act(async () => {
-        await result.current.addTodo('New todo');
+        await expect(result.current.addTodo('New todo')).rejects.toThrow('Create failed');
       });
 
       expect(result.current.todos).toEqual([]);

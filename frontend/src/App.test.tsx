@@ -13,7 +13,7 @@ vi.mock('./services/todos.service', () => ({
 describe('App', () => {
   it('renders without crashing', async () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('bmad-todo-app');
+    expect(screen.getByRole('form', { name: 'Add a new todo' })).toBeInTheDocument();
     await waitFor(() => {
       // Wait for TodoProvider to finish loading
     });

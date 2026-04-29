@@ -62,6 +62,7 @@ function TodoProvider({ children }: TodoProviderProps): React.JSX.Element {
     } catch (err) {
       setTodos(snapshot);
       setError(err instanceof Error ? err.message : 'Something went wrong');
+      throw err;
     }
   };
 

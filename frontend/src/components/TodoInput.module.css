@@ -1,0 +1,22 @@
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  padding: 14px 16px;
+}
+
+.input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.5;
+  outline: none;
+  color: var(--slate-12);
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: var(--slate-9);
+}
