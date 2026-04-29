@@ -8,7 +8,7 @@ export default defineConfig({
     testTimeout: 10000,
     include: ['src/**/*.test.ts', '../shared/**/*.test.ts'],
     env: {
-      TEST_DATABASE_URL: 'postgresql://postgres:postgres@localhost:5432/bmad_todo_test',
+      DATABASE_URL: 'postgresql://postgres:postgres@localhost:5432/bmad_todo_test',
     },
   },
   resolve: {

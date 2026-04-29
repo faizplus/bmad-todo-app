@@ -1,6 +1,6 @@
 # Story 1.3: Test Infrastructure Setup
 
-Status: review
+Status: done
 
 ## Story
 
@@ -427,3 +427,13 @@ Modified files:
 - frontend/package.json (added vitest, jsdom, user-event, coverage-v8 deps; test/test:watch scripts)
 - backend/package.json (added test:watch script)
 - package.json (added test:e2e script)
+
+### Review Findings
+
+- [x] [Review][Decision] Test DB in shared docker-compose — kept as-is (simple local dev, acceptable)
+- [x] [Review][Patch] Global fetch mock never resets between tests — added `restoreMocks: true` to frontend vitest config
+- [x] [Review][Patch] `TEST_DATABASE_URL` env var set but never consumed — renamed to `DATABASE_URL`
+- [x] [Review][Patch] Duplicate DB connection string (drift risk) — aligned both .env.test and vitest.config.ts to use `DATABASE_URL`
+- [x] [Review][Patch] Whitespace-only text passes createTodoSchema — added `.trim()` before `.min(1)`
+- [x] [Review][Defer] server.ts doesn't export a buildApp factory — deferred to Story 2-1 (health check API)
+- [x] [Review][Defer] DB `created_at` vs schema `createdAt` — no mapping layer — deferred to Story 2-3 (repository layer)

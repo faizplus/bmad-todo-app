@@ -46,7 +46,7 @@ development_status:
   epic-1: in-progress
   1-1-monorepo-scaffolding: done
   1-2-docker-compose-database: done
-  1-3-test-infrastructure: review
+  1-3-test-infrastructure: done
   epic-1-retrospective: optional
 
   # Epic 2: Backend API & Data Layer
