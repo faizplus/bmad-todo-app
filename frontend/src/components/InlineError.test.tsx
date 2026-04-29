@@ -24,13 +24,13 @@ describe('InlineError', () => {
     expect(screen.getByText("Couldn't save. Try again.")).toBeInTheDocument();
   });
 
-  it('has role="alert" on container', () => {
+  it('has role="status" on container', () => {
     render(<InlineError message="Network error" />);
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
   });
 
   it('has aria-live="polite" attribute', () => {
     render(<InlineError message="Network error" />);
-    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'polite');
+    expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
   });
 });

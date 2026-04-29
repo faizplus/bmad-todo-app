@@ -20,7 +20,7 @@ function TodoItem({ todo, onToggle, onDelete, error }: TodoItemProps): React.JSX
   };
 
   return (
-    <>
+    <div>
       <div className={`${styles.card} ${todo.completed ? styles.completed : ''}`}>
         <button
           type="button"
@@ -54,7 +54,7 @@ function TodoItem({ todo, onToggle, onDelete, error }: TodoItemProps): React.JSX
         </button>
       </div>
       {error && <InlineError message={error} />}
-    </>
+    </div>
   );
 }
 

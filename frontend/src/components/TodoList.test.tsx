@@ -147,7 +147,7 @@ describe('TodoList', () => {
     await user.click(screen.getByRole('button', { name: 'Mark Test todo as complete' }));
 
     await waitFor(() => {
-      expect(screen.getByRole('alert')).toHaveTextContent('Network error');
+      expect(screen.getByRole('status')).toHaveTextContent("Couldn't save. Try again.");
     });
   });
 
@@ -165,7 +165,7 @@ describe('TodoList', () => {
     await user.click(screen.getByRole('button', { name: 'Delete Test todo' }));
 
     await waitFor(() => {
-      expect(screen.getByRole('alert')).toHaveTextContent('Server error');
+      expect(screen.getByRole('status')).toHaveTextContent("Couldn't delete. Try again.");
     });
   });
 
@@ -186,13 +186,13 @@ describe('TodoList', () => {
     // First click - fails
     await user.click(screen.getByRole('button', { name: 'Mark Test todo as complete' }));
     await waitFor(() => {
-      expect(screen.getByRole('alert')).toBeInTheDocument();
+      expect(screen.getByRole('status')).toBeInTheDocument();
     });
 
     // Second click - succeeds
     await user.click(screen.getByRole('button', { name: 'Mark Test todo as complete' }));
     await waitFor(() => {
-      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      expect(screen.queryByRole('status')).not.toBeInTheDocument();
     });
   });
 
@@ -212,6 +212,6 @@ describe('TodoList', () => {
     await waitFor(() => {
       expect(toggleTodo).toHaveBeenCalled();
     });
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 });

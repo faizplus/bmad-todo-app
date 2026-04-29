@@ -474,3 +474,30 @@ None — implementation was straightforward with no significant blockers.
 ## Change Log
 
 - 2026-04-29: Implemented Story 3.4 — InlineError component, per-item error handling in TodoList, re-throw in context toggle/delete, comprehensive tests for optimistic rollback flows
+- 2026-04-29: Code review applied 6 patches — role="alert"→role="status", Radix Text in InlineError, auto-dismiss timer (5s), friendly error messages, div wrapper for TodoItem, fadeIn animation replacing dead transition
+
+## Code Review Findings
+
+### Applied Patches (6)
+
+| # | Category | Finding | Resolution |
+|---|----------|---------|-----------|
+| P1 | A11y | `role="alert"` too aggressive for per-item mutation errors | Changed to `role="status"` + `aria-live="polite"` |
+| P2 | Design System | Raw `<span>` in InlineError instead of Radix primitive | Replaced with `<Text size="1" color="red">` |
+| P3 | UX | Errors persist indefinitely with no auto-clear | Added 5s auto-dismiss timer via `useRef` + `setTimeout` |
+| P4 | Copy | Raw exception messages leaked to user | Hardcoded friendly messages: "Couldn't save/delete. Try again." |
+| P5 | Layout | TodoItem Fragment wrapper caused flex gap issue with InlineError | Wrapped return in `<div>` |
+| P6 | CSS | Dead `opacity: 1; transition` never triggered | Replaced with `animation: fadeIn 150ms ease-out` keyframe |
+
+### Deferred Items (2)
+
+| # | Category | Finding | Reason Deferred |
+|---|----------|---------|----------------|
+| W1 | Testing | Tests don't verify optimistic rollback visual state | Rollback tested at context layer; visual verification is e2e scope |
+| W2 | Concurrency | No guard against rapid double-clicks causing duplicate mutations | Architectural concern from story 3-1; not in scope for this story |
+
+### Verification
+
+- All 74 frontend tests pass
+- All 45 backend tests pass
+- No new TypeScript errors introduced

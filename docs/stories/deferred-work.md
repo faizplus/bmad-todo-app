@@ -1,5 +1,10 @@
 # Deferred Work
 
+## Deferred from: code review of 3-4-toggle-delete-with-optimistic-updates (2026-04-29)
+
+- Tests don't verify optimistic rollback visual state — rollback tested at context layer; visual verification is e2e scope (story 4-4)
+- No concurrency guard for rapid double-clicks causing duplicate mutations — architectural concern from story 3-1; not in scope for this story
+
 ## Deferred from: code review of 3-3-add-todo-with-input-field (2026-04-29)
 
 - Page heading deleted with no replacement (WCAG 1.3.1) — design decision; page structure will be addressed in story 3-5 layout

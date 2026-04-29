@@ -1,3 +1,5 @@
+import { Text } from '@radix-ui/themes';
+
 import styles from './InlineError.module.css';
 
 interface InlineErrorProps {
@@ -10,8 +12,8 @@ function InlineError({ message }: InlineErrorProps): React.JSX.Element | null {
   }
 
   return (
-    <div className={styles.container} role="alert" aria-live="polite">
-      <span className={styles.text}>{message}</span>
+    <div className={styles.container} role="status" aria-live="polite">
+      <Text size="1" color="red">{message}</Text>
     </div>
   );
 }
