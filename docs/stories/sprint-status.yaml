@@ -70,5 +70,5 @@ development_status:
   4-1-responsive-layout-touch-targets: done
   4-2-keyboard-navigation-focus-management: done
   4-3-semantic-html-screen-reader-support: done
-  4-4-playwright-e2e-test-suite: ready-for-dev
+  4-4-playwright-e2e-test-suite: done
   epic-4-retrospective: optional

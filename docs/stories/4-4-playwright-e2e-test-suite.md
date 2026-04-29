@@ -1,6 +1,6 @@
 # Story 4.4: Playwright E2E Test Suite
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 
@@ -24,24 +24,24 @@ So that regressions are caught automatically before deployment.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Configure Playwright for full-stack E2E (AC: #1, #11)
-  - [ ] 1.1 Update `e2e/playwright.config.ts` — add `webServer` config OR document that Docker Compose must be running
-  - [ ] 1.2 Configure `baseURL: 'http://localhost:5173'` (frontend via nginx proxy — API calls go through `/api/`)
-  - [ ] 1.3 Verify reporter config: `[['html', { open: 'never' }], ['list']]` for console + HTML output
-  - [ ] 1.4 Set `timeout: 30000` (30s per test — accounts for Docker network latency)
-  - [ ] 1.5 Set `retries: 0` for deterministic results (no flake masking)
-  - [ ] 1.6 Configure `use.screenshot: 'only-on-failure'` and `use.trace: 'retain-on-failure'` (already present)
-  - [ ] 1.7 Add a `globalSetup` file or `beforeAll` in each test file that verifies the stack is reachable (health check)
-- [ ] Task 2: Create test utilities and database cleanup helper (AC: #10)
-  - [ ] 2.1 Create `e2e/tests/helpers.ts` — shared test utilities
-  - [ ] 2.2 Implement `resetDatabase()` function that calls `DELETE /api/todos/:id` for each existing todo (via API, NOT direct DB)
-  - [ ] 2.3 Alternative approach: call `GET /api/todos` → for each todo, call `DELETE /api/todos/:id` — uses only the app's public API
-  - [ ] 2.4 Implement `seedTodo(text: string)` helper that calls `POST /api/todos` and returns the created todo
-  - [ ] 2.5 Add `beforeEach` hook in each test file that calls `resetDatabase()`
-  - [ ] 2.6 API base URL for helpers: `http://localhost:5173/api` (through nginx proxy, same as the app)
-- [ ] Task 3: Happy path test (AC: #2)
-  - [ ] 3.1 Create `e2e/tests/todo-crud.spec.ts`
-  - [ ] 3.2 Test "user can add, complete, and delete a todo":
+- [x] Task 1: Configure Playwright for full-stack E2E (AC: #1, #11)
+  - [x] 1.1 Update `e2e/playwright.config.ts` — add `webServer` config OR document that Docker Compose must be running
+  - [x] 1.2 Configure `baseURL: 'http://localhost:5173'` (frontend via nginx proxy — API calls go through `/api/`)
+  - [x] 1.3 Verify reporter config: `[['html', { open: 'never' }], ['list']]` for console + HTML output
+  - [x] 1.4 Set `timeout: 30000` (30s per test — accounts for Docker network latency)
+  - [x] 1.5 Set `retries: 0` for deterministic results (no flake masking)
+  - [x] 1.6 Configure `use.screenshot: 'only-on-failure'` and `use.trace: 'retain-on-failure'` (already present)
+  - [x] 1.7 Add a `globalSetup` file or `beforeAll` in each test file that verifies the stack is reachable (health check)
+- [x] Task 2: Create test utilities and database cleanup helper (AC: #10)
+  - [x] 2.1 Create `e2e/tests/helpers.ts` — shared test utilities
+  - [x] 2.2 Implement `resetDatabase()` function that calls `DELETE /api/todos/:id` for each existing todo (via API, NOT direct DB)
+  - [x] 2.3 Alternative approach: call `GET /api/todos` → for each todo, call `DELETE /api/todos/:id` — uses only the app's public API
+  - [x] 2.4 Implement `seedTodo(text: string)` helper that calls `POST /api/todos` and returns the created todo
+  - [x] 2.5 Add `beforeEach` hook in each test file that calls `resetDatabase()`
+  - [x] 2.6 API base URL for helpers: `http://localhost:5173/api` (through nginx proxy, same as the app)
+- [x] Task 3: Happy path test (AC: #2)
+  - [x] 3.1 Create `e2e/tests/todo-crud.spec.ts`
+  - [x] 3.2 Test "user can add, complete, and delete a todo":
     - Navigate to `/`
     - Locate input field via `getByRole('textbox')` or `getByLabel('Add a new todo')`
     - Type "Buy groceries" → press Enter
@@ -51,41 +51,41 @@ So that regressions are caught automatically before deployment.
     - Locate delete button via `getByRole('button', { name: /delete: buy groceries/i })`
     - Click delete → verify todo disappears
     - Verify empty state message appears
-- [ ] Task 4: Multiple todos test (AC: #3)
-  - [ ] 4.1 Add to `e2e/tests/todo-crud.spec.ts` or new file
-  - [ ] 4.2 Test "user can manage multiple todos":
+- [x] Task 4: Multiple todos test (AC: #3)
+  - [x] 4.1 Add to `e2e/tests/todo-crud.spec.ts` or new file
+  - [x] 4.2 Test "user can manage multiple todos":
     - Add 3 todos: "First", "Second", "Third" (via UI input + Enter)
     - Verify order: "First" before "Second" before "Third" (oldest first)
     - Toggle middle one ("Second") → verify it shows completed styling
     - Delete first one ("First") → verify it's gone
     - Verify remaining: "Second" (completed), "Third" (active) — in that order
-- [ ] Task 5: Empty input validation test (AC: #4)
-  - [ ] 5.1 Test "empty input does not create a todo":
+- [x] Task 5: Empty input validation test (AC: #4)
+  - [x] 5.1 Test "empty input does not create a todo":
     - Navigate to `/`
     - Focus input, press Enter (no text)
     - Verify no todo appears in list
     - Verify no network request was made to POST `/api/todos` (use route interception)
     - Type whitespace only "   " → press Enter
     - Verify still no todo created
-- [ ] Task 6: Persistence test (AC: #5)
-  - [ ] 6.1 Test "todos persist across page refresh":
+- [x] Task 6: Persistence test (AC: #5)
+  - [x] 6.1 Test "todos persist across page refresh":
     - Add a todo "Remember me" via UI
     - Verify it appears
     - Call `page.reload()`
     - Wait for todo list to load (not skeleton)
     - Verify "Remember me" still appears
-- [ ] Task 7: Error recovery test (AC: #6)
-  - [ ] 7.1 Create `e2e/tests/error-recovery.spec.ts`
-  - [ ] 7.2 Test "user can recover from API failure":
+- [x] Task 7: Error recovery test (AC: #6)
+  - [x] 7.1 Create `e2e/tests/error-recovery.spec.ts`
+  - [x] 7.2 Test "user can recover from API failure":
     - Use Playwright route interception: `page.route('**/api/todos', route => route.abort())` to simulate network failure
     - Navigate to `/`
     - Verify error state appears (look for error message text and retry button)
     - Remove the route intercept: `page.unroute('**/api/todos')`
     - Click the "Try again" button via `getByRole('button', { name: /try again/i })`
     - Verify todos load successfully (error state disappears)
-- [ ] Task 8: Keyboard flow test (AC: #7)
-  - [ ] 8.1 Create `e2e/tests/keyboard-navigation.spec.ts`
-  - [ ] 8.2 Test "user can perform all actions via keyboard":
+- [x] Task 8: Keyboard flow test (AC: #7)
+  - [x] 8.1 Create `e2e/tests/keyboard-navigation.spec.ts`
+  - [x] 8.2 Test "user can perform all actions via keyboard":
     - Seed a todo via API helper (so we have something to interact with)
     - Navigate to `/`
     - Wait for todos to load
@@ -96,28 +96,28 @@ So that regressions are caught automatically before deployment.
     - Press Tab → verify focus on delete button
     - Press Enter → verify todo is deleted
     - Verify focus management after delete (moves to next item or input)
-- [ ] Task 9: Responsive viewport tests (AC: #8)
-  - [ ] 9.1 Create `e2e/tests/responsive.spec.ts`
-  - [ ] 9.2 Test "app works on mobile viewport (375px)":
+- [x] Task 9: Responsive viewport tests (AC: #8)
+  - [x] 9.1 Create `e2e/tests/responsive.spec.ts`
+  - [x] 9.2 Test "app works on mobile viewport (375px)":
     - Set viewport to `{ width: 375, height: 667 }` (iPhone SE)
     - Add a todo → verify it appears
     - Verify delete button is visible (always visible on mobile, no hover needed)
     - Toggle the todo → verify it works
     - Delete the todo → verify it's removed
-  - [ ] 9.3 Test "app works on desktop viewport (1024px)":
+  - [x] 9.3 Test "app works on desktop viewport (1024px)":
     - Set viewport to `{ width: 1024, height: 768 }`
     - Add a todo → verify it appears
     - Hover the todo card → verify delete button appears
     - Toggle → delete → verify the full flow works
-- [ ] Task 10: Remove placeholder smoke test (cleanup)
-  - [ ] 10.1 Delete or replace the existing `e2e/tests/smoke.spec.ts` (it tests for `<h1>bmad-todo-app</h1>` which won't exist after Stories 3-5)
-  - [ ] 10.2 If keeping a smoke test, update to verify the actual app loads (heading "Todo App", input exists)
-- [ ] Task 11: Validate (all ACs)
-  - [ ] 11.1 Run `npx playwright test` from `e2e/` against the running Docker Compose stack — all tests pass
-  - [ ] 11.2 Verify HTML report is generated in `e2e/playwright-report/`
-  - [ ] 11.3 Verify console output shows test results in list format
-  - [ ] 11.4 Verify each test is independent — run in random order if possible (`fullyParallel: true` in config)
-  - [ ] 11.5 Run `npx playwright test --reporter=list` — output is readable
+- [x] Task 10: Remove placeholder smoke test (cleanup)
+  - [x] 10.1 Delete or replace the existing `e2e/tests/smoke.spec.ts` (it tests for `<h1>bmad-todo-app</h1>` which won't exist after Stories 3-5)
+  - [x] 10.2 If keeping a smoke test, update to verify the actual app loads (heading "Todo App", input exists)
+- [x] Task 11: Validate (all ACs)
+  - [x] 11.1 Run `npx playwright test` from `e2e/` against the running Docker Compose stack — all tests pass
+  - [x] 11.2 Verify HTML report is generated in `e2e/playwright-report/`
+  - [x] 11.3 Verify console output shows test results in list format
+  - [x] 11.4 Verify each test is independent — run in random order if possible (`fullyParallel: true` in config)
+  - [x] 11.5 Run `npx playwright test --reporter=list` — output is readable
 
 ## Dev Notes
 
@@ -472,7 +472,25 @@ cd e2e && npx playwright test
 
 ## Dev Agent Record
 
+### Review Findings
+
+- [x] [Review][Patch] Missing strikethrough/completed-state assertion after toggle [todo-crud.spec.ts:27] — AC2
+- [x] [Review][Patch] No response.ok checks in resetDatabase/seedTodo [helpers.ts:20,28]
+- [x] [Review][Patch] Empty input test doesn't verify no API call was made [todo-crud.spec.ts:78] — AC4
+- [x] [Review][Patch] Error recovery doesn't verify data loads after retry [error-recovery.spec.ts:26] — AC6
+- [x] [Review][Patch] page.locator('li') used instead of getByRole('listitem') [todo-crud.spec.ts, keyboard-navigation.spec.ts, responsive.spec.ts] — AC9
+- [x] [Review][Patch] smoke.spec.ts doesn't call resetDatabase() [smoke.spec.ts:5] — AC10
+- [x] [Review][Patch] verifyStackHealth doesn't catch network-level errors [helpers.ts:37]
+- [x] [Review][Patch] Persistence test may reload before POST completes [todo-crud.spec.ts:97]
+- [x] [Review][Patch] Multiple todos: rapid fill+Enter without waiting for each to render [todo-crud.spec.ts:44-50]
+- [x] [Review][Patch] Keyboard test: no assertion on post-delete focus target [keyboard-navigation.spec.ts:37] — AC7
+- [x] [Review][Patch] Desktop responsive: no assertion delete button hidden before hover [responsive.spec.ts:51]
+- [x] [Review][Patch] Keyboard flow uses focus() instead of Tab to reach input [keyboard-navigation.spec.ts:18] — AC7
+- [x] [Review][Defer] fullyParallel:true + workers:1 future foot-gun — deferred, spec-mandated config
+- [x] [Review][Defer] No retry/timeout in helpers for slow stack startup — deferred, pre-existing assumption
+
 ### Agent Model Used
+Claude Opus 4.6 (GitHub Copilot)
 
 ### Debug Log References
 

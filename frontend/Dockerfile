@@ -7,7 +7,7 @@ RUN cd frontend && npm ci
 COPY frontend/ ./frontend/
 # Symlink so shared/ can resolve zod from frontend's node_modules
 RUN ln -s /app/frontend/node_modules /app/node_modules
-RUN cd frontend && npm run build
+RUN cd frontend && npx vite build
 
 # Stage 2: Serve
 FROM nginx:alpine
