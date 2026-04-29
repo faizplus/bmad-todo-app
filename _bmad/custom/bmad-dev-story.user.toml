@@ -1,0 +1,12 @@
+# Git workflow customization for bmad-dev-story
+# Creates feature branch on story start, commits on completion.
+
+[workflow]
+
+# Before starting work: create and switch to a feature branch
+activation_steps_prepend = [
+  "Create a git feature branch named `feat/{story_key}` from the current branch (e.g., `feat/2-1-health-check-api-skeleton`). If the branch already exists, switch to it instead of creating a new one.",
+]
+
+# After story is complete: stage all changes and commit
+on_complete = "Stage all changed/new files with `git add -A`, then commit with message: `feat: {story title} (story {story_key})`. Include a brief bulleted summary of what was implemented in the commit body. Do NOT push — leave that to the user."
