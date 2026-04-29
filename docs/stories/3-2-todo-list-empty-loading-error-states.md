@@ -1,6 +1,6 @@
 # Story 3.2: Todo List & Empty/Loading/Error States
 
-Status: review
+Status: done
 
 ## Story
 
@@ -384,9 +384,20 @@ None — clean implementation, all tests passed on first run.
 - Used CSS modules with Radix theme variables throughout, no inline styles
 - Named exports only, no default exports
 
+### Review Findings
+
+- [x] [Review][Patch] `aria-busy` on wrong element — should be on `<main>` not skeleton div [TodoList.tsx + TodoListSkeleton.tsx]
+- [x] [Review][Patch] Retry button is native `<button>`, not Radix `Button variant="solid" color="indigo"` [ErrorState.tsx]
+- [x] [Review][Patch] Skeleton + todo list can render simultaneously when `loading=true` and stale todos exist [TodoList.tsx]
+- [x] [Review][Defer] No per-item disabled state for rapid double-clicks [TodoItem.tsx] — deferred, story 3-4 scope
+- [x] [Review][Defer] Hard-coded `background: white` with no dark mode support [TodoItem.module.css] — deferred, not in spec
+- [x] [Review][Defer] No retry attempt limit or backoff on retry button [ErrorState.tsx] — deferred, not in spec
+- [x] [Review][Defer] `aria-label` unbounded length for very long `todo.text` (up to 1000 chars) [TodoItem.tsx] — deferred, defensive concern
+
 ### Change Log
 
 - 2026-04-29: Implemented Story 3-2 — all components, tests, and wiring complete
+- 2026-04-29: Code review complete — 3 patch findings, 4 deferred
 
 ### File List
 

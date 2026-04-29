@@ -9,13 +9,13 @@ function TodoList(): React.JSX.Element {
   const { todos, loading, error, toggleTodo, deleteTodo, retry } = useTodos();
 
   return (
-    <main aria-label="Todo list">
+    <main aria-label="Todo list" aria-busy={loading}>
       {loading && <TodoListSkeleton />}
       {!loading && error !== null && todos.length === 0 && (
         <ErrorState message={error} onRetry={retry} />
       )}
       {!loading && error === null && todos.length === 0 && <EmptyState />}
-      {todos.length > 0 && (
+      {!loading && todos.length > 0 && (
         <div className={styles.list}>
           {todos.map(todo => (
             <TodoItem

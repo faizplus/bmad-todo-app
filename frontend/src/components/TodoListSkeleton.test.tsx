@@ -10,12 +10,6 @@ describe('TodoListSkeleton', () => {
     expect(cards).toHaveLength(3);
   });
 
-  it('container has aria-busy="true"', () => {
-    render(<TodoListSkeleton />);
-    const container = screen.getByLabelText('Loading todos');
-    expect(container).toHaveAttribute('aria-busy', 'true');
-  });
-
   it('container has aria-label="Loading todos"', () => {
     render(<TodoListSkeleton />);
     expect(screen.getByLabelText('Loading todos')).toBeInTheDocument();

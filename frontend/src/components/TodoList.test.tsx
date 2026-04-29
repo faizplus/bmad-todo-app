@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { TodoContextValue } from '../context/TodoContext';
-
 import { TodoList } from './TodoList';
 
 const mockUseTodos = vi.fn<() => TodoContextValue>();
@@ -83,5 +82,24 @@ describe('TodoList', () => {
     mockUseTodos.mockReturnValue({ ...baseMock });
     render(<TodoList />);
     expect(screen.getByRole('main', { name: 'Todo list' })).toBeInTheDocument();
+  });
+
+  it('sets aria-busy on main when loading', () => {
+    mockUseTodos.mockReturnValue({ ...baseMock, loading: true });
+    render(<TodoList />);
+    expect(screen.getByRole('main', { name: 'Todo list' })).toHaveAttribute('aria-busy', 'true');
+  });
+
+  it('does not show todo list while loading even if stale todos exist', () => {
+    mockUseTodos.mockReturnValue({
+      ...baseMock,
+      loading: true,
+      todos: [
+        { id: '1', text: 'Stale todo', completed: false, createdAt: '2026-04-29T10:00:00.000Z' },
+      ],
+    });
+    render(<TodoList />);
+    expect(screen.getByLabelText('Loading todos')).toBeInTheDocument();
+    expect(screen.queryByText('Stale todo')).not.toBeInTheDocument();
   });
 });
