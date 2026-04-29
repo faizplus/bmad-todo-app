@@ -74,10 +74,10 @@ development_status:
   epic-4-retrospective: optional
 
   # Epic 5: Quality Assurance, Documentation & Framework Comparison
-  epic-5: backlog
-  5-1-test-coverage-validation-reporting: backlog
-  5-2-accessibility-audit-wcag-compliance: backlog
-  5-3-project-readme-setup-documentation: backlog
-  5-4-ai-integration-log: backlog
-  5-5-framework-comparison-document: backlog
+  epic-5: in-progress
+  5-1-test-coverage-validation-reporting: ready-for-dev
+  5-2-accessibility-audit-wcag-compliance: ready-for-dev
+  5-3-project-readme-setup-documentation: ready-for-dev
+  5-4-ai-integration-log: ready-for-dev
+  5-5-framework-comparison-document: ready-for-dev
   epic-5-retrospective: optional
