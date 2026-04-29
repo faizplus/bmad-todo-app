@@ -1,6 +1,6 @@
 # Story 2.3: Database Repository & Integration Tests
 
-Status: review
+Status: done
 
 ## Story
 
@@ -43,6 +43,11 @@ so that data access logic is verified independently from HTTP routes and I can t
   - [x] 2.1 Run `npm run test` in `backend/` — all tests pass (health, routes, repository)
   - [x] 2.2 Run `npm run lint` — no lint errors
   - [x] 2.3 Run `npx tsc --noEmit` — no type errors
+
+### Review Findings
+
+- [x] [Review][Defer] No tests for invalid inputs (empty text, malformed UUID) — deferred, pre-existing; route layer handles validation via Zod, not in repository scope for this story
+- [x] [Review][Defer] No test for `update` with `completed: false` toggle-back — deferred, pre-existing; AC 6 only specifies `{ completed: true }`
 
 ## Dev Notes
 
