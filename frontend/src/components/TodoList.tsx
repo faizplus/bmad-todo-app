@@ -14,7 +14,7 @@ function TodoList(): React.JSX.Element {
   const [itemErrors, setItemErrors] = useState<Record<string, string | null>>({});
   const dismissTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const pendingFocusIndex = useRef<number | null>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const inputSelector = 'input[type="text"]';
 
   const scheduleDismiss = useCallback((id: string) => {
@@ -64,7 +64,7 @@ function TodoList(): React.JSX.Element {
       input?.focus();
     } else {
       const buttons = listRef.current?.querySelectorAll<HTMLButtonElement>(
-        '[aria-label^="Mark "]'
+        '[aria-label^="Toggle: "]'
       );
       const target = buttons?.[focusIndex];
       target?.focus();
@@ -79,7 +79,7 @@ function TodoList(): React.JSX.Element {
       )}
       {!loading && error === null && todos.length === 0 && <EmptyState />}
       {!loading && todos.length > 0 && (
-        <div className={styles.list} ref={listRef}>
+        <ul className={styles.list} ref={listRef}>
           {todos.map((todo, index) => (
             <TodoItem
               key={todo.id}
@@ -89,7 +89,7 @@ function TodoList(): React.JSX.Element {
               error={itemErrors[todo.id]}
             />
           ))}
-        </div>
+        </ul>
       )}
     </main>
   );

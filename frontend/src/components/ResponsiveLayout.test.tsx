@@ -61,25 +61,25 @@ describe('ResponsiveLayout', () => {
   describe('Touch targets - checkbox is interactive button element', () => {
     it('checkbox is a button element (not div) enabling proper touch targets', () => {
       render(<TodoItem todo={mockTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
-      const checkbox = screen.getByRole('button', { name: /Mark Test responsive todo as complete/ });
+      const checkbox = screen.getByRole('button', { name: /Toggle: Test responsive todo/ });
       expect(checkbox.tagName).toBe('BUTTON');
     });
 
     it('checkbox has CSS module class for styling and touch target expansion', () => {
       render(<TodoItem todo={mockTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
-      const checkbox = screen.getByRole('button', { name: /Mark Test responsive todo as complete/ });
+      const checkbox = screen.getByRole('button', { name: /Toggle: Test responsive todo/ });
       expect(checkbox.className).toContain(todoItemStyles.checkbox);
     });
 
     it('delete button is a button element enabling proper touch targets', () => {
       render(<TodoItem todo={mockTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
-      const deleteBtn = screen.getByRole('button', { name: /Delete Test responsive todo/ });
+      const deleteBtn = screen.getByRole('button', { name: /Delete: Test responsive todo/ });
       expect(deleteBtn.tagName).toBe('BUTTON');
     });
 
     it('delete button has CSS module class for touch target sizing', () => {
       render(<TodoItem todo={mockTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
-      const deleteBtn = screen.getByRole('button', { name: /Delete Test responsive todo/ });
+      const deleteBtn = screen.getByRole('button', { name: /Delete: Test responsive todo/ });
       expect(deleteBtn.className).toContain(todoItemStyles.deleteButton);
     });
   });

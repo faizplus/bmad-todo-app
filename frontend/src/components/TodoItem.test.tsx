@@ -26,13 +26,13 @@ describe('TodoItem', () => {
 
   it('renders checkbox as unchecked for active todo', () => {
     render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
-    const checkbox = screen.getByRole('button', { name: 'Mark Buy groceries as complete' });
+    const checkbox = screen.getByRole('button', { name: 'Toggle: Buy groceries' });
     expect(checkbox).toBeInTheDocument();
   });
 
   it('renders checkbox as checked with strikethrough for completed todo', () => {
     render(<TodoItem todo={completedTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
-    const checkbox = screen.getByRole('button', { name: 'Mark Walk the dog as incomplete' });
+    const checkbox = screen.getByRole('button', { name: 'Toggle: Walk the dog' });
     expect(checkbox).toBeInTheDocument();
     expect(screen.getByText('Walk the dog')).toHaveClass(/textCompleted/);
   });
@@ -41,7 +41,7 @@ describe('TodoItem', () => {
     const user = userEvent.setup();
     const onToggle = vi.fn();
     render(<TodoItem todo={activeTodo} onToggle={onToggle} onDelete={vi.fn()} />);
-    await user.click(screen.getByRole('button', { name: 'Mark Buy groceries as complete' }));
+    await user.click(screen.getByRole('button', { name: 'Toggle: Buy groceries' }));
     expect(onToggle).toHaveBeenCalledWith(activeTodo.id, true);
   });
 
@@ -49,7 +49,7 @@ describe('TodoItem', () => {
     const user = userEvent.setup();
     const onToggle = vi.fn();
     render(<TodoItem todo={completedTodo} onToggle={onToggle} onDelete={vi.fn()} />);
-    await user.click(screen.getByRole('button', { name: 'Mark Walk the dog as incomplete' }));
+    await user.click(screen.getByRole('button', { name: 'Toggle: Walk the dog' }));
     expect(onToggle).toHaveBeenCalledWith(completedTodo.id, false);
   });
 
@@ -57,23 +57,23 @@ describe('TodoItem', () => {
     const user = userEvent.setup();
     const onDelete = vi.fn();
     render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={onDelete} />);
-    await user.click(screen.getByRole('button', { name: 'Delete Buy groceries' }));
+    await user.click(screen.getByRole('button', { name: 'Delete: Buy groceries' }));
     expect(onDelete).toHaveBeenCalledWith(activeTodo.id);
   });
 
   it('has correct aria-label for active todo checkbox', () => {
     render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
-    expect(screen.getByRole('button', { name: 'Mark Buy groceries as complete' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Toggle: Buy groceries' })).toBeInTheDocument();
   });
 
   it('has correct aria-label for completed todo checkbox', () => {
     render(<TodoItem todo={completedTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
-    expect(screen.getByRole('button', { name: 'Mark Walk the dog as incomplete' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Toggle: Walk the dog' })).toBeInTheDocument();
   });
 
   it('has correct aria-label for delete button', () => {
     render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
-    expect(screen.getByRole('button', { name: 'Delete Buy groceries' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete: Buy groceries' })).toBeInTheDocument();
   });
 
   it('renders InlineError when error prop is provided', () => {
@@ -97,7 +97,7 @@ describe('TodoItem', () => {
       const user = userEvent.setup();
       const onToggle = vi.fn();
       render(<TodoItem todo={activeTodo} onToggle={onToggle} onDelete={vi.fn()} />);
-      const checkbox = screen.getByRole('button', { name: 'Mark Buy groceries as complete' });
+      const checkbox = screen.getByRole('button', { name: 'Toggle: Buy groceries' });
       checkbox.focus();
       await user.keyboard('{Enter}');
       expect(onToggle).toHaveBeenCalledWith(activeTodo.id, true);
@@ -107,7 +107,7 @@ describe('TodoItem', () => {
       const user = userEvent.setup();
       const onToggle = vi.fn();
       render(<TodoItem todo={activeTodo} onToggle={onToggle} onDelete={vi.fn()} />);
-      const checkbox = screen.getByRole('button', { name: 'Mark Buy groceries as complete' });
+      const checkbox = screen.getByRole('button', { name: 'Toggle: Buy groceries' });
       checkbox.focus();
       await user.keyboard(' ');
       expect(onToggle).toHaveBeenCalledWith(activeTodo.id, true);
@@ -117,7 +117,7 @@ describe('TodoItem', () => {
       const user = userEvent.setup();
       const onDelete = vi.fn();
       render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={onDelete} />);
-      const deleteBtn = screen.getByRole('button', { name: 'Delete Buy groceries' });
+      const deleteBtn = screen.getByRole('button', { name: 'Delete: Buy groceries' });
       deleteBtn.focus();
       await user.keyboard('{Enter}');
       expect(onDelete).toHaveBeenCalledWith(activeTodo.id);
@@ -127,7 +127,7 @@ describe('TodoItem', () => {
       const user = userEvent.setup();
       const onDelete = vi.fn();
       render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={onDelete} />);
-      const deleteBtn = screen.getByRole('button', { name: 'Delete Buy groceries' });
+      const deleteBtn = screen.getByRole('button', { name: 'Delete: Buy groceries' });
       deleteBtn.focus();
       await user.keyboard(' ');
       expect(onDelete).toHaveBeenCalledWith(activeTodo.id);

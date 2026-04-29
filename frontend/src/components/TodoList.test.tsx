@@ -74,7 +74,7 @@ describe('TodoList', () => {
       ],
     });
     render(<TodoList />);
-    const deleteButtons = screen.getAllByRole('button', { name: /^Delete / });
+    const deleteButtons = screen.getAllByRole('button', { name: /^Delete: / });
     expect(deleteButtons).toHaveLength(3);
   });
 
@@ -114,7 +114,7 @@ describe('TodoList', () => {
       toggleTodo,
     });
     render(<TodoList />);
-    await user.click(screen.getByRole('button', { name: 'Mark Test todo as complete' }));
+    await user.click(screen.getByRole('button', { name: 'Toggle: Test todo' }));
     expect(toggleTodo).toHaveBeenCalledWith('1', true);
   });
 
@@ -129,7 +129,7 @@ describe('TodoList', () => {
       deleteTodo,
     });
     render(<TodoList />);
-    await user.click(screen.getByRole('button', { name: 'Delete Test todo' }));
+    await user.click(screen.getByRole('button', { name: 'Delete: Test todo' }));
     expect(deleteTodo).toHaveBeenCalledWith('1');
   });
 
@@ -144,7 +144,7 @@ describe('TodoList', () => {
       toggleTodo,
     });
     render(<TodoList />);
-    await user.click(screen.getByRole('button', { name: 'Mark Test todo as complete' }));
+    await user.click(screen.getByRole('button', { name: 'Toggle: Test todo' }));
 
     await waitFor(() => {
       expect(screen.getByRole('status')).toHaveTextContent("Couldn't save. Try again.");
@@ -162,7 +162,7 @@ describe('TodoList', () => {
       deleteTodo,
     });
     render(<TodoList />);
-    await user.click(screen.getByRole('button', { name: 'Delete Test todo' }));
+    await user.click(screen.getByRole('button', { name: 'Delete: Test todo' }));
 
     await waitFor(() => {
       expect(screen.getByRole('status')).toHaveTextContent("Couldn't delete. Try again.");
@@ -184,13 +184,13 @@ describe('TodoList', () => {
     render(<TodoList />);
 
     // First click - fails
-    await user.click(screen.getByRole('button', { name: 'Mark Test todo as complete' }));
+    await user.click(screen.getByRole('button', { name: 'Toggle: Test todo' }));
     await waitFor(() => {
       expect(screen.getByRole('status')).toBeInTheDocument();
     });
 
     // Second click - succeeds
-    await user.click(screen.getByRole('button', { name: 'Mark Test todo as complete' }));
+    await user.click(screen.getByRole('button', { name: 'Toggle: Test todo' }));
     await waitFor(() => {
       expect(screen.queryByRole('status')).not.toBeInTheDocument();
     });
@@ -207,7 +207,7 @@ describe('TodoList', () => {
       toggleTodo,
     });
     render(<TodoList />);
-    await user.click(screen.getByRole('button', { name: 'Mark Test todo as complete' }));
+    await user.click(screen.getByRole('button', { name: 'Toggle: Test todo' }));
 
     await waitFor(() => {
       expect(toggleTodo).toHaveBeenCalled();
@@ -236,25 +236,25 @@ describe('TodoList', () => {
       // Tab to first checkbox
       await user.tab();
       expect(document.activeElement).toBe(
-        screen.getByRole('button', { name: 'Mark First as complete' })
+        screen.getByRole('button', { name: 'Toggle: First' })
       );
 
       // Tab to first delete
       await user.tab();
       expect(document.activeElement).toBe(
-        screen.getByRole('button', { name: 'Delete First' })
+        screen.getByRole('button', { name: 'Delete: First' })
       );
 
       // Tab to second checkbox
       await user.tab();
       expect(document.activeElement).toBe(
-        screen.getByRole('button', { name: 'Mark Second as complete' })
+        screen.getByRole('button', { name: 'Toggle: Second' })
       );
 
       // Tab to second delete
       await user.tab();
       expect(document.activeElement).toBe(
-        screen.getByRole('button', { name: 'Delete Second' })
+        screen.getByRole('button', { name: 'Delete: Second' })
       );
     });
 
@@ -274,13 +274,13 @@ describe('TodoList', () => {
       await user.tab();
       await user.tab();
       expect(document.activeElement).toBe(
-        screen.getByRole('button', { name: 'Mark Second as complete' })
+        screen.getByRole('button', { name: 'Toggle: Second' })
       );
 
       // Shift+Tab back to first delete
       await user.tab({ shift: true });
       expect(document.activeElement).toBe(
-        screen.getByRole('button', { name: 'Delete First' })
+        screen.getByRole('button', { name: 'Delete: First' })
       );
     });
 
@@ -297,19 +297,19 @@ describe('TodoList', () => {
       // Tab to checkbox
       await user.tab();
       expect(document.activeElement).toBe(
-        screen.getByRole('button', { name: 'Mark Only as complete' })
+        screen.getByRole('button', { name: 'Toggle: Only' })
       );
 
       // Tab to delete
       await user.tab();
       expect(document.activeElement).toBe(
-        screen.getByRole('button', { name: 'Delete Only' })
+        screen.getByRole('button', { name: 'Delete: Only' })
       );
 
       // Tab past last element — focus leaves the component
       await user.tab();
       expect(document.activeElement).not.toBe(
-        screen.getByRole('button', { name: 'Delete Only' })
+        screen.getByRole('button', { name: 'Delete: Only' })
       );
     });
 
@@ -323,7 +323,7 @@ describe('TodoList', () => {
       const { rerender } = render(<TodoList />);
 
       // Focus the second delete button and activate it
-      const deleteBtn = screen.getByRole('button', { name: 'Delete Second' });
+      const deleteBtn = screen.getByRole('button', { name: 'Delete: Second' });
       deleteBtn.focus();
       deleteBtn.click();
 
@@ -341,7 +341,7 @@ describe('TodoList', () => {
 
       await waitFor(() => {
         expect(document.activeElement).toBe(
-          screen.getByRole('button', { name: 'Mark Third as incomplete' })
+          screen.getByRole('button', { name: 'Toggle: Third' })
         );
       });
     });
@@ -361,7 +361,7 @@ describe('TodoList', () => {
       );
 
       // Focus the third (last) delete button and activate it
-      const deleteBtn = screen.getByRole('button', { name: 'Delete Third' });
+      const deleteBtn = screen.getByRole('button', { name: 'Delete: Third' });
       deleteBtn.focus();
       deleteBtn.click();
 
@@ -401,7 +401,7 @@ describe('TodoList', () => {
       });
       render(<TodoList />);
 
-      const checkbox = screen.getByRole('button', { name: 'Mark Test as complete' });
+      const checkbox = screen.getByRole('button', { name: 'Toggle: Test' });
       checkbox.focus();
       await user.keyboard('{Enter}');
 
@@ -420,7 +420,7 @@ describe('TodoList', () => {
       });
       render(<TodoList />);
 
-      const deleteBtn = screen.getByRole('button', { name: 'Delete Test' });
+      const deleteBtn = screen.getByRole('button', { name: 'Delete: Test' });
       deleteBtn.focus();
       await user.keyboard(' ');
 

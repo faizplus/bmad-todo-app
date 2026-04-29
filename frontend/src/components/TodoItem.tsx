@@ -20,17 +20,13 @@ function TodoItem({ todo, onToggle, onDelete, error }: TodoItemProps): React.JSX
   };
 
   return (
-    <div>
+    <li>
       <div className={`${styles.card} ${todo.completed ? styles.completed : ''}`}>
         <button
           type="button"
           className={`${styles.checkbox} ${todo.completed ? styles.checkboxChecked : ''}`}
           onClick={handleToggle}
-          aria-label={
-            todo.completed
-              ? `Mark ${todo.text} as incomplete`
-              : `Mark ${todo.text} as complete`
-          }
+          aria-label={`Toggle: ${todo.text}`}
         >
           {todo.completed && <span className={styles.checkmark}>✓</span>}
         </button>
@@ -41,7 +37,7 @@ function TodoItem({ todo, onToggle, onDelete, error }: TodoItemProps): React.JSX
           type="button"
           className={styles.deleteButton}
           onClick={handleDelete}
-          aria-label={`Delete ${todo.text}`}
+          aria-label={`Delete: ${todo.text}`}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
@@ -54,7 +50,7 @@ function TodoItem({ todo, onToggle, onDelete, error }: TodoItemProps): React.JSX
         </button>
       </div>
       {error && <InlineError message={error} />}
-    </div>
+    </li>
   );
 }
 

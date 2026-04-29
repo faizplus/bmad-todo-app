@@ -32,12 +32,15 @@ function TodoInput(): React.JSX.Element {
   return (
     <form aria-label="Add a new todo" onSubmit={handleSubmit}>
       <div className={styles.card}>
+        <label htmlFor="todo-input" className={styles.srOnly}>
+          Add a new todo
+        </label>
         <input
+          id="todo-input"
           ref={inputRef}
           type="text"
           className={styles.input}
           placeholder="What do you need to do?"
-          aria-label="New todo text"
           value={inputValue}
           onChange={e => setInputValue(e.target.value)}
           disabled={isSubmitting}
