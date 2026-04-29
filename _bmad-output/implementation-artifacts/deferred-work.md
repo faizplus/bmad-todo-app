@@ -14,3 +14,7 @@
 ## Deferred from: code review of story 5-1-test-coverage-validation-reporting (2026-04-30)
 
 - No enforced coverage thresholds in vitest configs. Neither backend nor frontend define `thresholds` to fail the build when coverage drops below 75%/60%. Would prevent regressions but not required by spec.
+
+## Deferred from: code review of story 5-2-accessibility-audit-wcag-compliance (2026-04-30)
+
+- `verifyStackHealth()` in e2e/tests/helpers.ts makes a single fetch with no retry or polling. In CI where Docker stack starts concurrently with the test runner, the first test can fail if backend hasn't finished booting. Pre-existing issue also noted in story 4-4 review.

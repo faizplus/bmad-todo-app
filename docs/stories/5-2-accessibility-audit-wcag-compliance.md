@@ -1,6 +1,6 @@
 # Story 5.2: Accessibility Audit & WCAG Compliance
 
-Status: review
+Status: done
 
 ## Story
 
@@ -152,6 +152,12 @@ Recent commits show Epic 4 completed accessibility foundations:
 - `ea645dd` — Improve accessibility: semantic HTML & tests
 - `a496c29` — Accessibility/responsive fixes and tests
 - `15589a9` — Add Playwright E2E tests, config, and helpers
+
+### Review Findings
+
+- [x] [Review][Decision] `opacity: 0.5` on `.completed` not fixed despite spec prescription — Fixed: removed card-level opacity, applied `opacity: 0.5` to checkbox only, bumped `.textCompleted` color to `--slate-10` for WCAG contrast. File: `frontend/src/components/TodoItem.module.css`
+- [x] [Review][Patch] Loading state route handler never fulfills — Fixed: store intercepted route, abort it in cleanup [`e2e/tests/accessibility.spec.ts`]
+- [x] [Review][Defer] `verifyStackHealth` no retry — single-shot CI failure risk [`e2e/tests/helpers.ts`] — deferred, pre-existing
 
 The E2E infrastructure is fully functional. This story adds one more specialized test file to it.
 

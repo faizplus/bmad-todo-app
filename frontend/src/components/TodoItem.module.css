@@ -6,10 +6,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  transition: opacity 150ms ease-out;
 }
 
-.completed {
+.completed .checkbox {
   opacity: 0.5;
 }
 
@@ -56,7 +55,7 @@
 
 .textCompleted {
   text-decoration: line-through;
-  color: var(--slate-9);
+  color: var(--slate-10);
 }
 
 .deleteButton {

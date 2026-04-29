@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Route } from '@playwright/test';
 import { resetDatabase, seedTodo, verifyStackHealth } from './helpers';
 
 test.describe('Accessibility audit', () => {
@@ -100,9 +100,11 @@ test.describe('Accessibility audit', () => {
   });
 
   test('loading state has no accessibility violations', async ({ page }) => {
+    let pendingRoute: Route | undefined;
+
     // Intercept API to hold loading state indefinitely
     await page.route('**/api/todos', (route) => {
-      // Never fulfill - keeps the loading state active
+      pendingRoute = route;
     });
 
     await page.goto('/');
@@ -128,7 +130,8 @@ test.describe('Accessibility audit', () => {
 
     expect(results.violations).toHaveLength(0);
 
-    // Cleanup: abort the pending route
+    // Cleanup: abort the pending request and deregister handler
+    if (pendingRoute) await pendingRoute.abort();
     await page.unroute('**/api/todos');
   });
 });
