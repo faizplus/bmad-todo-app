@@ -1,0 +1,23 @@
+.container {
+  max-width: 640px;
+  margin: 64px auto 0;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.title {
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    margin-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 16px;
+    min-height: 100vh;
+  }
+}

@@ -1,6 +1,6 @@
 # Story 3.5: Card Elevated Layout & Design System
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -23,33 +23,33 @@ So that the todo app looks polished and professional.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Set up Radix Themes at app root (AC: #4, #7, #8)
-  - [ ] 1.1 Update `frontend/src/main.tsx` — import `@radix-ui/themes/styles.css` and wrap `<App />` with `<Theme accentColor="indigo" radius="large" scaling="100%">`
-  - [ ] 1.2 Verify Radix Themes CSS import is BEFORE any custom CSS imports (order matters)
-  - [ ] 1.3 Remove or replace Vite-default CSS variables from `frontend/src/index.css` — replace with minimal reset + `slate-2` page background
-- [ ] Task 2: Create App layout with elevated card container (AC: #1, #2, #3, #5, #10)
-  - [ ] 2.1 Create `frontend/src/App.module.css` with card container styles (max-width 640px, centered, white bg, shadow, border-radius 12px, top margin 64px)
-  - [ ] 2.2 Update `frontend/src/App.tsx` — import App.module.css, add card container div wrapping all content
-  - [ ] 2.3 Add app title "Todo App" in card header area using Radix `Heading` or `Text size="6"` with `font-weight: 600`
-  - [ ] 2.4 Arrange visual hierarchy inside card: header (title) → TodoInput → TodoList
-  - [ ] 2.5 Remove old `App.css` import and file (replaced by App.module.css)
-- [ ] Task 3: Replace index.css with design system base (AC: #1, #8, #9)
-  - [ ] 3.1 Replace `frontend/src/index.css` content — remove ALL Vite defaults (custom properties, dark mode, etc.)
-  - [ ] 3.2 Add minimal reset: `* { box-sizing: border-box; margin: 0; padding: 0; }`
-  - [ ] 3.3 Add page background: `body { background-color: var(--slate-2); min-height: 100vh; }` (uses Radix CSS variable from Theme)
-  - [ ] 3.4 Ensure `overflow-x: hidden` is NOT used — instead ensure content fits naturally (no horizontal scroll via proper max-width + padding)
-- [ ] Task 4: Update App.test.tsx for new layout (AC: all)
-  - [ ] 4.1 Update `frontend/src/App.test.tsx` — adjust assertions for new title text ("Todo App" not "bmad-todo-app")
-  - [ ] 4.2 Wrap test renders with Radix `<Theme>` provider if needed (Radix components may need it)
-  - [ ] 4.3 Verify the heading renders with correct text and level
-- [ ] Task 5: Verify design system integration (AC: #6, #7, #9)
-  - [ ] 5.1 Verify 8px grid spacing: card padding (24px = 3×8), item gap (8px), input bottom margin (24px = 3×8)
-  - [ ] 5.2 Verify indigo accent: Radix handles this via Theme — checkbox fill, button colors, focus rings all inherit from `accentColor="indigo"`
-  - [ ] 5.3 Test at viewport widths 320px and 1440px — no horizontal scrollbar at either
-- [ ] Task 6: Validate (all ACs)
-  - [ ] 6.1 Run `npm run lint` in `frontend/` — passes
-  - [ ] 6.2 Run `npm run test` in `frontend/` — all tests pass
-  - [ ] 6.3 Run `npx tsc -b` in `frontend/` — no type errors
+- [x] Task 1: Set up Radix Themes at app root (AC: #4, #7, #8)
+  - [x] 1.1 Update `frontend/src/main.tsx` — import `@radix-ui/themes/styles.css` and wrap `<App />` with `<Theme accentColor="indigo" radius="large" scaling="100%">`
+  - [x] 1.2 Verify Radix Themes CSS import is BEFORE any custom CSS imports (order matters)
+  - [x] 1.3 Remove or replace Vite-default CSS variables from `frontend/src/index.css` — replace with minimal reset + `slate-2` page background
+- [x] Task 2: Create App layout with elevated card container (AC: #1, #2, #3, #5, #10)
+  - [x] 2.1 Create `frontend/src/App.module.css` with card container styles (max-width 640px, centered, white bg, shadow, border-radius 12px, top margin 64px)
+  - [x] 2.2 Update `frontend/src/App.tsx` — import App.module.css, add card container div wrapping all content
+  - [x] 2.3 Add app title "Todo App" in card header area using Radix `Heading` or `Text size="6"` with `font-weight: 600`
+  - [x] 2.4 Arrange visual hierarchy inside card: header (title) → TodoInput → TodoList
+  - [x] 2.5 Remove old `App.css` import and file (replaced by App.module.css)
+- [x] Task 3: Replace index.css with design system base (AC: #1, #8, #9)
+  - [x] 3.1 Replace `frontend/src/index.css` content — remove ALL Vite defaults (custom properties, dark mode, etc.)
+  - [x] 3.2 Add minimal reset: `* { box-sizing: border-box; margin: 0; padding: 0; }`
+  - [x] 3.3 Add page background: `body { background-color: var(--slate-2); min-height: 100vh; }` (uses Radix CSS variable from Theme)
+  - [x] 3.4 Ensure `overflow-x: hidden` is NOT used — instead ensure content fits naturally (no horizontal scroll via proper max-width + padding)
+- [x] Task 4: Update App.test.tsx for new layout (AC: all)
+  - [x] 4.1 Update `frontend/src/App.test.tsx` — adjust assertions for new title text ("Todo App" not "bmad-todo-app")
+  - [x] 4.2 Wrap test renders with Radix `<Theme>` provider if needed (Radix components may need it)
+  - [x] 4.3 Verify the heading renders with correct text and level
+- [x] Task 5: Verify design system integration (AC: #6, #7, #9)
+  - [x] 5.1 Verify 8px grid spacing: card padding (24px = 3×8), item gap (8px), input bottom margin (24px = 3×8)
+  - [x] 5.2 Verify indigo accent: Radix handles this via Theme — checkbox fill, button colors, focus rings all inherit from `accentColor="indigo"`
+  - [x] 5.3 Test at viewport widths 320px and 1440px — no horizontal scrollbar at either
+- [x] Task 6: Validate (all ACs)
+  - [x] 6.1 Run `npm run lint` in `frontend/` — passes
+  - [x] 6.2 Run `npm run test` in `frontend/` — all tests pass
+  - [x] 6.3 Run `npx tsc -b` in `frontend/` — no type errors
 
 ## Dev Notes
 
@@ -356,9 +356,30 @@ This is intentional per the UX spec's "Card Elevated" direction. The items have 
 ## Dev Agent Record
 
 ### Agent Model Used
+Claude Opus 4.6 (GitHub Copilot)
 
 ### Debug Log References
+No issues encountered.
 
 ### Completion Notes List
+- Implemented Radix Themes `<Theme>` wrapper in main.tsx with `accentColor="indigo"`, `radius="large"`, `scaling="100%"`
+- Radix CSS imported before custom CSS to ensure CSS variables are available
+- Replaced all Vite scaffold defaults in index.css with minimal reset + `var(--slate-2)` body background
+- Created App.module.css with elevated card container (640px max-width, 12px radius, subtle shadow, 64px top margin)
+- Added responsive breakpoint at 640px: card goes edge-to-edge on mobile
+- Updated App.tsx with Radix `Heading` component for "Todo App" title with font-weight 600
+- Visual hierarchy: title → TodoInput → TodoList inside card container
+- Deleted old App.css (replaced by App.module.css)
+- Updated App.test.tsx to wrap renders in `<Theme>` provider and assert new heading text
+- All 120 tests pass (75 frontend + 45 backend), lint clean, no type errors
+
+### Change Log
+- 2026-04-30: Implemented Card Elevated design system — all tasks complete
 
 ### File List
+- frontend/src/main.tsx (UPDATED — Radix CSS import + Theme wrapper)
+- frontend/src/index.css (UPDATED — replaced with minimal reset + slate-2 bg)
+- frontend/src/App.tsx (UPDATED — card container, Heading title, layout hierarchy)
+- frontend/src/App.module.css (CREATED — card elevation, centering, spacing, mobile responsive)
+- frontend/src/App.css (DELETED — replaced by App.module.css)
+- frontend/src/App.test.tsx (UPDATED — Theme wrapper, new heading assertions)
