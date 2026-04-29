@@ -1,5 +1,13 @@
 # Deferred Work
 
+## Deferred from: code review of 3-3-add-todo-with-input-field (2026-04-29)
+
+- Page heading deleted with no replacement (WCAG 1.3.1) — design decision; page structure will be addressed in story 3-5 layout
+- No input length limit — backend validates via Zod schema; client-side limit deferred until UX spec addresses it
+- Hardcoded `background: white` vs CSS custom properties — dark mode not in scope; revisit if theme support added
+- CSS custom properties `--slate-9`/`--slate-12` lack fallback values — defined in Radix theme; low risk
+- `autoFocus` a11y concern for SPA navigation — spec explicitly requires it (AC 8); revisit in story 4-2 (keyboard/focus management)
+
 ## Deferred from: code review of 3-2-todo-list-empty-loading-error-states (2026-04-29)
 
 - No per-item disabled state for rapid double-clicks — story 3-4 adds per-item pending/disabled tracking

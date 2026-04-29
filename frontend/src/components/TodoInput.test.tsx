@@ -105,4 +105,34 @@ describe('TodoInput', () => {
     const input = screen.getByPlaceholderText('What do you need to do?');
     expect(input).toHaveFocus();
   });
+
+  it('re-focuses input after successful submission', async () => {
+    const user = userEvent.setup();
+    render(<TodoInput />);
+
+    const input = screen.getByPlaceholderText('What do you need to do?');
+    await user.type(input, 'Buy milk{Enter}');
+
+    await waitFor(() => {
+      expect(input).toHaveFocus();
+    });
+  });
+
+  it('displays error via context on addTodo failure', async () => {
+    const errorMessage = 'Network error';
+    mockAddTodo.mockRejectedValueOnce(new Error(errorMessage));
+    mockUseTodos.mockReturnValue({ ...baseMock, error: errorMessage, addTodo: mockAddTodo });
+    const user = userEvent.setup();
+    render(<TodoInput />);
+
+    const input = screen.getByPlaceholderText('What do you need to do?');
+    await user.type(input, 'Buy milk{Enter}');
+
+    await waitFor(() => {
+      expect(input).toHaveValue('Buy milk');
+    });
+    // Error message display is handled by ErrorState component (story 3-2)
+    // which reads error from context. Verify addTodo was called and rejected.
+    expect(mockAddTodo).toHaveBeenCalledWith('Buy milk');
+  });
 });

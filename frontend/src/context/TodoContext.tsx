@@ -43,6 +43,7 @@ function TodoProvider({ children }: TodoProviderProps): React.JSX.Element {
     void loadTodos();
   }, []);
 
+  /** Adds a todo optimistically. Rejects on API failure — callers must handle the rejection. */
   const addTodo = async (text: string): Promise<void> => {
     const tempId = crypto.randomUUID();
     const tempTodo: Todo = {

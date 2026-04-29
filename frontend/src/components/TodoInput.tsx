@@ -5,16 +5,18 @@ import styles from './TodoInput.module.css';
 
 function TodoInput(): React.JSX.Element {
   const [inputValue, setInputValue] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const { addTodo } = useTodos();
 
   const handleSubmit = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
     const text = inputValue.trim();
-    if (!text) return;
+    if (!text || isSubmitting) return;
 
     const previousText = text;
     setInputValue('');
+    setIsSubmitting(true);
 
     try {
       await addTodo(text);
@@ -22,6 +24,8 @@ function TodoInput(): React.JSX.Element {
     } catch {
       setInputValue(previousText);
       inputRef.current?.focus();
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -33,8 +37,10 @@ function TodoInput(): React.JSX.Element {
           type="text"
           className={styles.input}
           placeholder="What do you need to do?"
+          aria-label="New todo text"
           value={inputValue}
           onChange={e => setInputValue(e.target.value)}
+          disabled={isSubmitting}
           autoFocus
         />
       </div>

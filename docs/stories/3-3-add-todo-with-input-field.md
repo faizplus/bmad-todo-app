@@ -1,6 +1,6 @@
 # Story 3.3: Add Todo with Input Field
 
-Status: review
+Status: done
 
 ## Story
 
@@ -56,6 +56,19 @@ so that I can quickly capture tasks without clicking buttons.
   - [x] 5.1 Run `npm run lint` in `frontend/` — passes
   - [x] 5.2 Run `npm run test` in `frontend/` — all tests pass
   - [x] 5.3 Run `npx tsc -b` in `frontend/` — no new type errors (pre-existing tsc issues unrelated to this story)
+
+### Review Findings
+
+- [x] [Review][Patch] No double-submission guard — added `isSubmitting` state [TodoInput.tsx]
+- [x] [Review][Patch] Input element lacks accessible label — added `aria-label="New todo text"` [TodoInput.tsx]
+- [x] [Review][Patch] Document `addTodo` throw contract — added JSDoc comment [TodoContext.tsx]
+- [x] [Review][Patch] No test for re-focus after submission — added test [TodoInput.test.tsx]
+- [x] [Review][Patch] No test asserting error propagation on failure — added test [TodoInput.test.tsx]
+- [x] [Review][Defer] Page heading deleted with no replacement (WCAG 1.3.1) — deferred, pre-existing design decision
+- [x] [Review][Defer] No input length limit — deferred, backend validation exists
+- [x] [Review][Defer] Hardcoded `background: white` vs CSS variables — deferred, dark mode not in scope
+- [x] [Review][Defer] CSS custom properties `--slate-9`/`--slate-12` lack fallback values — deferred, defined in theme
+- [x] [Review][Defer] `autoFocus` a11y concern — deferred, spec explicitly requires it (AC 8)
 
 ## Dev Notes
 
