@@ -148,7 +148,7 @@ describe('TodoContext', () => {
       });
 
       await act(async () => {
-        await result.current.toggleTodo('abc', true);
+        await expect(result.current.toggleTodo('abc', true)).rejects.toThrow('Toggle failed');
       });
 
       expect(result.current.todos[0].completed).toBe(false);
@@ -188,7 +188,7 @@ describe('TodoContext', () => {
       });
 
       await act(async () => {
-        await result.current.deleteTodo('abc');
+        await expect(result.current.deleteTodo('abc')).rejects.toThrow('Delete failed');
       });
 
       expect(result.current.todos).toHaveLength(1);

@@ -75,4 +75,20 @@ describe('TodoItem', () => {
     render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
     expect(screen.getByRole('button', { name: 'Delete Buy groceries' })).toBeInTheDocument();
   });
+
+  it('renders InlineError when error prop is provided', () => {
+    render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={vi.fn()} error="Couldn't save. Try again." />);
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByText("Couldn't save. Try again.")).toBeInTheDocument();
+  });
+
+  it('does not render InlineError when error is null', () => {
+    render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={vi.fn()} error={null} />);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('does not render InlineError when error is undefined', () => {
+    render(<TodoItem todo={activeTodo} onToggle={vi.fn()} onDelete={vi.fn()} />);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
 });

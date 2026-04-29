@@ -67,6 +67,7 @@ function TodoProvider({ children }: TodoProviderProps): React.JSX.Element {
     }
   };
 
+  /** Toggles a todo optimistically. Rejects on API failure — callers must handle the rejection. */
   const toggleTodo = async (id: string, completed: boolean): Promise<void> => {
     const snapshot = [...todos];
 
@@ -79,9 +80,11 @@ function TodoProvider({ children }: TodoProviderProps): React.JSX.Element {
     } catch (err) {
       setTodos(snapshot);
       setError(err instanceof Error ? err.message : 'Something went wrong');
+      throw err;
     }
   };
 
+  /** Deletes a todo optimistically. Rejects on API failure — callers must handle the rejection. */
   const deleteTodo = async (id: string): Promise<void> => {
     const snapshot = [...todos];
 
@@ -93,6 +96,7 @@ function TodoProvider({ children }: TodoProviderProps): React.JSX.Element {
     } catch (err) {
       setTodos(snapshot);
       setError(err instanceof Error ? err.message : 'Something went wrong');
+      throw err;
     }
   };
 

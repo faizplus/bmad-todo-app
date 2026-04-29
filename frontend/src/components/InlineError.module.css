@@ -1,0 +1,12 @@
+.container {
+  margin-top: 4px;
+  padding: 0 16px;
+  opacity: 1;
+  transition: opacity 150ms ease-out;
+}
+
+.text {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--red-9);
+}
