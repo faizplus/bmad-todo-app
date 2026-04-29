@@ -1,6 +1,6 @@
 # Story 5.1: Test Coverage Validation & Reporting
 
-Status: review
+Status: done
 
 ## Story
 
@@ -190,6 +190,12 @@ No issues encountered. All tasks completed in single pass.
 ### Change Log
 
 - 2026-04-30: Configured coverage reporting for backend and frontend, added root-level scripts, verified all thresholds met
+- 2026-04-30: Code review — fixed shared schema coverage include in backend vitest config
+
+### Review Findings
+
+- [x] [Review][Patch] Shared schema coverage not instrumented [backend/vitest.config.ts:17-18] — fixed
+- [x] [Review][Defer] No enforced coverage thresholds [backend/vitest.config.ts, frontend/vite.config.ts] — deferred, pre-existing
 
 ### File List
 

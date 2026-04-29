@@ -10,3 +10,7 @@
 
 - `fullyParallel:true` + `workers:1` in playwright.config.ts — if workers is ever increased, all tests share the same database with no isolation mechanism. Consider adding a comment or `test.describe.configure({ mode: 'serial' })`.
 - No retry/timeout in test helpers for slow stack startup — `verifyStackHealth()` fails immediately with no retry. If CI launches tests right after `docker compose up`, first attempt may fail before app is ready.
+
+## Deferred from: code review of story 5-1-test-coverage-validation-reporting (2026-04-30)
+
+- No enforced coverage thresholds in vitest configs. Neither backend nor frontend define `thresholds` to fail the build when coverage drops below 75%/60%. Would prevent regressions but not required by spec.
