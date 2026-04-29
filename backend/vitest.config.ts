@@ -10,6 +10,13 @@ export default defineConfig({
     env: {
       DATABASE_URL: 'postgresql://postgres:postgres@localhost:5432/bmad_todo_test',
     },
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov', 'text-summary'],
+      reportsDirectory: './coverage',
+      include: ['src/**/*.ts'],
+      exclude: ['src/**/*.test.ts', 'src/server.ts'],
+    },
   },
   resolve: {
     alias: {

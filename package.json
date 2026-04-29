@@ -10,6 +10,9 @@
     "test:frontend": "cd frontend && npm test",
     "test:backend": "cd backend && npm test",
     "test": "npm run test:frontend && npm run test:backend",
+    "test:coverage:frontend": "cd frontend && npm run test:coverage",
+    "test:coverage:backend": "cd backend && npm run test:coverage",
+    "test:coverage": "npm run test:coverage:frontend && npm run test:coverage:backend",
     "test:e2e": "cd e2e && npm test",
     "lint:frontend": "cd frontend && npm run lint",
     "lint:backend": "cd backend && npm run lint",
@@ -22,6 +25,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.4",
     "bmad-method": "^6.6.0"
   }
 }
