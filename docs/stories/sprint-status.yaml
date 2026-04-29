@@ -52,7 +52,7 @@ development_status:
   # Epic 2: Backend API & Data Layer
   epic-2: in-progress
   2-1-health-check-api-skeleton: done
-  2-2-todo-crud-api-with-validation: backlog
+  2-2-todo-crud-api-with-validation: review
   2-3-database-repository-integration-tests: backlog
   epic-2-retrospective: optional
 
