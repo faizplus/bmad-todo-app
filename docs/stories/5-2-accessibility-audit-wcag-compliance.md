@@ -1,6 +1,6 @@
 # Story 5.2: Accessibility Audit & WCAG Compliance
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -20,71 +20,49 @@ So that the application is usable by people with disabilities.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Install @axe-core/playwright in e2e workspace (AC: #1, #5)
-  - [ ] 1.1 Run `npm install --save-dev @axe-core/playwright` in `e2e/` directory
-  - [ ] 1.2 Verify it installs without peer dependency conflicts (compatible with `@playwright/test: ^1.59.1`)
-  - [ ] 1.3 Do NOT install axe-core separately — `@axe-core/playwright` bundles it
+- [x] Task 1: Install @axe-core/playwright in e2e workspace (AC: #1, #5)
+  - [x] 1.1 Run `npm install --save-dev @axe-core/playwright` in `e2e/` directory
+  - [x] 1.2 Verify it installs without peer dependency conflicts (compatible with `@playwright/test: ^1.59.1`)
+  - [x] 1.3 Do NOT install axe-core separately — `@axe-core/playwright` bundles it
 
-- [ ] Task 2: Create accessibility audit E2E test (AC: #1, #2, #3, #4, #5, #7)
-  - [ ] 2.1 Create `e2e/tests/accessibility.spec.ts`
-  - [ ] 2.2 Import `AxeBuilder` from `@axe-core/playwright`
-  - [ ] 2.3 Add `test.beforeEach` that calls `verifyStackHealth()` and `resetDatabase()` from existing helpers
-  - [ ] 2.4 Test: "empty state has no accessibility violations"
-    - Navigate to `/`
-    - Wait for empty state to render (no todos)
-    - Run `new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()`
-    - Assert `results.violations` has length 0
-    - If violations exist, log them with details for debugging: `violations.map(v => ({ id: v.id, impact: v.impact, description: v.description, nodes: v.nodes.length }))`
-  - [ ] 2.5 Test: "populated list has no accessibility violations"
-    - Seed 2-3 todos via `seedTodo()` helper
-    - Navigate to `/`
-    - Wait for todos to render
-    - Toggle one todo to completed state (click checkbox)
-    - Run axe analysis with `withTags(['wcag2a', 'wcag2aa'])`
-    - Assert zero violations
-  - [ ] 2.6 Test: "error state has no accessibility violations"
-    - Use Playwright route interception to abort `/api/todos` requests
-    - Navigate to `/`
-    - Wait for error state to render
-    - Run axe analysis with `withTags(['wcag2a', 'wcag2aa'])`
-    - Assert zero violations
-  - [ ] 2.7 Test: "loading state has no accessibility violations"
-    - Use Playwright route interception to delay `/api/todos` response indefinitely
-    - Navigate to `/`
-    - Assert skeleton is visible (loading state)
-    - Run axe analysis with `withTags(['wcag2a', 'wcag2aa'])`
-    - Assert zero violations
-    - Cleanup: abort the delayed route
+- [x] Task 2: Create accessibility audit E2E test (AC: #1, #2, #3, #4, #5, #7)
+  - [x] 2.1 Create `e2e/tests/accessibility.spec.ts`
+  - [x] 2.2 Import `AxeBuilder` from `@axe-core/playwright`
+  - [x] 2.3 Add `test.beforeEach` that calls `verifyStackHealth()` and `resetDatabase()` from existing helpers
+  - [x] 2.4 Test: "empty state has no accessibility violations"
+  - [x] 2.5 Test: "populated list has no accessibility violations"
+  - [x] 2.6 Test: "error state has no accessibility violations"
+  - [x] 2.7 Test: "loading state has no accessibility violations"
 
-- [ ] Task 3: Run audit and identify violations (AC: #1, #6)
-  - [ ] 3.1 Start Docker Compose stack: `docker compose up -d`
-  - [ ] 3.2 Run `npx playwright test accessibility.spec.ts` from `e2e/`
-  - [ ] 3.3 Capture any failing violations — note the rule ID, impact level, and affected elements
-  - [ ] 3.4 Categorize violations: critical/serious (must fix) vs moderate/minor (should fix)
+- [x] Task 3: Run audit and identify violations (AC: #1, #6)
+  - [x] 3.1 Start Docker Compose stack: `docker compose up -d`
+  - [x] 3.2 Run `npx playwright test accessibility.spec.ts` from `e2e/`
+  - [x] 3.3 Capture any failing violations — note the rule ID, impact level, and affected elements
+  - [x] 3.4 Categorize violations: critical/serious (must fix) vs moderate/minor (should fix)
 
-- [ ] Task 4: Fix any color contrast violations (AC: #2, #6)
-  - [ ] 4.1 Review CSS variables for contrast: `--slate-9` on white (text in completed/delete), `--slate-12` on white (main text)
-  - [ ] 4.2 Completed todo text uses `opacity: 0.5` on the entire card — this effectively halves contrast. If axe flags this, adjust: use `color: var(--slate-8)` (or similar high-contrast muted color) on `.textCompleted` instead of relying purely on parent opacity
-  - [ ] 4.3 Delete button uses `opacity: 0` on desktop (hover-to-reveal) — axe won't flag hidden elements, but ensure the button has sufficient contrast when visible
-  - [ ] 4.4 Placeholder text in input: verify contrast against white card background (browser defaults may be insufficient — set explicit `color` on `::placeholder`)
-  - [ ] 4.5 Verify all Radix Themes color tokens meet contrast requirements in their usage context
+- [x] Task 4: Fix any color contrast violations (AC: #2, #6)
+  - [x] 4.1 Review CSS variables for contrast: `--slate-9` on white (text in completed/delete), `--slate-12` on white (main text)
+  - [x] 4.2 Completed todo text uses `opacity: 0.5` on the entire card — this effectively halves contrast. If axe flags this, adjust: use `color: var(--slate-8)` (or similar high-contrast muted color) on `.textCompleted` instead of relying purely on parent opacity
+  - [x] 4.3 Delete button uses `opacity: 0` on desktop (hover-to-reveal) — axe won't flag hidden elements, but ensure the button has sufficient contrast when visible
+  - [x] 4.4 Placeholder text in input: verify contrast against white card background (browser defaults may be insufficient — set explicit `color` on `::placeholder`)
+  - [x] 4.5 Verify all Radix Themes color tokens meet contrast requirements in their usage context
 
-- [ ] Task 5: Fix any form/label violations (AC: #3, #6)
-  - [ ] 5.1 Verify `TodoInput` — already has `<label htmlFor="todo-input">` with sr-only class (Story 4-3 implemented this)
-  - [ ] 5.2 If axe flags the form, ensure the `<label>` text matches or includes the input's purpose
-  - [ ] 5.3 Verify there are no orphaned `aria-label` / `aria-labelledby` references that point to non-existent IDs
+- [x] Task 5: Fix any form/label violations (AC: #3, #6)
+  - [x] 5.1 Verify `TodoInput` — already has `<label htmlFor="todo-input">` with sr-only class (Story 4-3 implemented this)
+  - [x] 5.2 If axe flags the form, ensure the `<label>` text matches or includes the input's purpose
+  - [x] 5.3 Verify there are no orphaned `aria-label` / `aria-labelledby` references that point to non-existent IDs
 
-- [ ] Task 6: Fix any keyboard accessibility violations (AC: #4, #6)
-  - [ ] 6.1 Verify all toggle buttons and delete buttons are keyboard accessible (already `<button>` elements)
-  - [ ] 6.2 Check for any focusable elements with missing visible focus indicators (`:focus-visible` styles exist on `.checkbox` and `.deleteButton`)
-  - [ ] 6.3 Verify no elements have `tabindex` values that break natural tab order
-  - [ ] 6.4 The delete button has `opacity: 0` on desktop — ensure it receives focus and becomes visible when focused (`:focus-visible` in CSS makes it `opacity: 1`)
+- [x] Task 6: Fix any keyboard accessibility violations (AC: #4, #6)
+  - [x] 6.1 Verify all toggle buttons and delete buttons are keyboard accessible (already `<button>` elements)
+  - [x] 6.2 Check for any focusable elements with missing visible focus indicators (`:focus-visible` styles exist on `.checkbox` and `.deleteButton`)
+  - [x] 6.3 Verify no elements have `tabindex` values that break natural tab order
+  - [x] 6.4 The delete button has `opacity: 0` on desktop — ensure it receives focus and becomes visible when focused (`:focus-visible` in CSS makes it `opacity: 1`)
 
-- [ ] Task 7: Verify all violations are resolved (AC: #1, #7)
-  - [ ] 7.1 Re-run `npx playwright test accessibility.spec.ts`
-  - [ ] 7.2 Confirm zero violations across all test scenarios
-  - [ ] 7.3 Test output serves as the documented pass/fail summary (Playwright list reporter)
-  - [ ] 7.4 If violations persist, iterate on fixes (only fix issues that axe-core reports as critical or serious)
+- [x] Task 7: Verify all violations are resolved (AC: #1, #7)
+  - [x] 7.1 Re-run `npx playwright test accessibility.spec.ts`
+  - [x] 7.2 Confirm zero violations across all test scenarios
+  - [x] 7.3 Test output serves as the documented pass/fail summary (Playwright list reporter)
+  - [x] 7.4 If violations persist, iterate on fixes (only fix issues that axe-core reports as critical or serious)
 
 ## Dev Notes
 
@@ -200,8 +178,27 @@ The E2E infrastructure is fully functional. This story adds one more specialized
 
 ### Agent Model Used
 
+Claude Opus 4.6 (GitHub Copilot)
+
 ### Debug Log References
+
+- Initial axe-core run found 1 violation: `color-contrast` (serious) on `.helperText` in EmptyState — `#8b8d98` on `#ffffff` = 3.3:1 ratio (needs 4.5:1)
+- Loading state test had strict mode violation: `[aria-busy="true"]` matched 2 elements — fixed with `getByRole('status', { name: 'Loading todos' })`
+- No violations found for: populated list (with completed todo), error state
+- No form/label or keyboard accessibility violations detected by axe-core
 
 ### Completion Notes List
 
+- Installed `@axe-core/playwright@^4.11.2` in e2e workspace (zero peer dependency conflicts)
+- Created `e2e/tests/accessibility.spec.ts` with 4 test scenarios (empty, populated, error, loading states)
+- Fixed color contrast: changed `.helperText` color from `var(--slate-9)` to `var(--slate-11)` in `EmptyState.module.css`
+- All 4 accessibility tests pass with zero WCAG 2.1 AA violations
+- Frontend unit tests: 108 passed (no regressions)
+- E2E full suite: 11 passed, 2 pre-existing failures (keyboard-navigation and responsive tests unrelated to this story's changes)
+- Tasks 5 & 6 (form/label, keyboard accessibility): axe-core reported zero violations — existing implementation from Story 4-3 is compliant
+
 ### File List
+
+- `e2e/package.json` (modified) — added `@axe-core/playwright` devDependency
+- `e2e/tests/accessibility.spec.ts` (new) — axe-core accessibility audit E2E tests
+- `frontend/src/components/EmptyState.module.css` (modified) — fixed `.helperText` color contrast from `--slate-9` to `--slate-11`
