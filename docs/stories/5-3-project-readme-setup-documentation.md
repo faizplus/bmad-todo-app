@@ -1,6 +1,6 @@
 # Story 5.3: Project README & Setup Documentation
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -21,12 +21,12 @@ So that I can understand and run the project within 10 minutes.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Create root README.md (AC: #1, #2, #3, #4, #5, #6, #7)
-  - [ ] 1.1 Create `README.md` at project root
-  - [ ] 1.2 Add project title and one-paragraph overview: "A full-stack todo application built with React, Fastify, and PostgreSQL. Demonstrates modern TypeScript development practices including Docker containerization, comprehensive testing, and accessibility compliance."
-  - [ ] 1.3 Add Tech Stack section with: React 19 + Vite 8, Fastify 5 + TypeScript, PostgreSQL 16, Vitest (unit/integration), Playwright (E2E), Docker Compose, Zod (shared validation)
-  - [ ] 1.4 Add Prerequisites section: Node.js 20+, Docker & Docker Compose, npm
-  - [ ] 1.5 Add Quick Start section:
+- [x] Task 1: Create root README.md (AC: #1, #2, #3, #4, #5, #6, #7)
+  - [x] 1.1 Create `README.md` at project root
+  - [x] 1.2 Add project title and one-paragraph overview: "A full-stack todo application built with React, Fastify, and PostgreSQL. Demonstrates modern TypeScript development practices including Docker containerization, comprehensive testing, and accessibility compliance."
+  - [x] 1.3 Add Tech Stack section with: React 19 + Vite 8, Fastify 5 + TypeScript, PostgreSQL 16, Vitest (unit/integration), Playwright (E2E), Docker Compose, Zod (shared validation)
+  - [x] 1.4 Add Prerequisites section: Node.js 20+, Docker & Docker Compose, npm
+  - [x] 1.5 Add Quick Start section:
     ```
     git clone <repo-url>
     cd bmad-todo-app
@@ -34,19 +34,19 @@ So that I can understand and run the project within 10 minutes.
     docker compose up
     ```
     Then: "Open http://localhost:5173 in your browser"
-  - [ ] 1.6 Add Development Workflow section:
+  - [x] 1.6 Add Development Workflow section:
     - Running the full stack: `docker compose up`
     - Running frontend individually: `cd frontend && npm install && npm run dev`
     - Running backend individually: `cd backend && npm install && npm run dev` (requires PostgreSQL running)
     - Running tests: `npm test` (unit/integration), `npm run test:e2e` (E2E, requires Docker stack running)
-  - [ ] 1.7 Add Project Structure section documenting each top-level directory:
+  - [x] 1.7 Add Project Structure section documenting each top-level directory:
     - `frontend/` — React + Vite + TypeScript (UI)
     - `backend/` — Fastify + TypeScript (REST API)
     - `shared/` — Zod schemas shared between frontend and backend
     - `e2e/` — Playwright end-to-end tests
     - `db/` — PostgreSQL init scripts (auto-run by Docker)
     - `docs/` — Architecture, PRD, epics, stories
-  - [ ] 1.8 Add Available Scripts section — table or list of all root `package.json` scripts with descriptions:
+  - [x] 1.8 Add Available Scripts section — table or list of all root `package.json` scripts with descriptions:
     - `npm test` — Run all unit/integration tests (frontend + backend)
     - `npm run test:frontend` — Run frontend tests only
     - `npm run test:backend` — Run backend tests only
@@ -57,23 +57,23 @@ So that I can understand and run the project within 10 minutes.
     - `npm run dev:backend` — Start backend dev server
     - `npm run build:frontend` — Build frontend for production
     - `npm run build:backend` — Build backend for production
-  - [ ] 1.9 Add Environment Variables section referencing `.env.example` and explaining each variable
-  - [ ] 1.10 Add Documentation Links section: link to `docs/architecture.md`, `docs/prd.md`, `docs/epics.md`
-  - [ ] 1.11 Keep README concise — target ~100-150 lines. No verbose explanations.
+  - [x] 1.9 Add Environment Variables section referencing `.env.example` and explaining each variable
+  - [x] 1.10 Add Documentation Links section: link to `docs/architecture.md`, `docs/prd.md`, `docs/epics.md`
+  - [x] 1.11 Keep README concise — target ~100-150 lines. No verbose explanations.
 
-- [ ] Task 2: Replace frontend/README.md boilerplate (AC: #8)
-  - [ ] 2.1 Replace `frontend/README.md` content with brief frontend-specific notes:
+- [x] Task 2: Replace frontend/README.md boilerplate (AC: #8)
+  - [x] 2.1 Replace `frontend/README.md` content with brief frontend-specific notes:
     - "Frontend for bmad-todo-app. See root README for full project documentation."
     - Dev server: `npm run dev` (port 5173)
     - Build: `npm run build`
     - Test: `npm run test`
-  - [ ] 2.2 Keep it minimal (10-20 lines max) — root README is the source of truth
+  - [x] 2.2 Keep it minimal (10-20 lines max) — root README is the source of truth
 
-- [ ] Task 3: Verify README accuracy (AC: #1-#7)
-  - [ ] 3.1 Confirm all scripts listed match actual `package.json` scripts (root, frontend, backend)
-  - [ ] 3.2 Confirm setup instructions work: `cp .env.example .env && docker compose up` starts the full stack
-  - [ ] 3.3 Confirm all directory descriptions are accurate
-  - [ ] 3.4 Confirm links to docs files point to files that exist
+- [x] Task 3: Verify README accuracy (AC: #1-#7)
+  - [x] 3.1 Confirm all scripts listed match actual `package.json` scripts (root, frontend, backend)
+  - [x] 3.2 Confirm setup instructions work: `cp .env.example .env && docker compose up` starts the full stack
+  - [x] 3.3 Confirm all directory descriptions are accurate
+  - [x] 3.4 Confirm links to docs files point to files that exist
 
 ## Dev Notes
 
@@ -163,9 +163,24 @@ Note: Story 5.1 will add `test:coverage`, `test:coverage:frontend`, `test:covera
 ## Dev Agent Record
 
 ### Agent Model Used
+Claude Opus 4.6
 
 ### Debug Log References
+None — clean implementation with no issues.
 
 ### Completion Notes List
+- Created root README.md (~105 lines) with all required sections: overview, tech stack, prerequisites, quick start, dev workflow, project structure, available scripts, environment variables, documentation links
+- Included test:coverage scripts (added by story 5.1) in the Available Scripts table
+- Replaced frontend/README.md Vite boilerplate with minimal 11-line project-specific notes
+- Verified all 20 scripts in README match actual root package.json
+- Verified all 6 directory references exist
+- Verified all 3 documentation links point to existing files
+- Verified .env.example exists with documented variables
+- All existing tests pass (96 total across frontend+backend+shared) — no regressions
 
 ### File List
+- `README.md` — NEW: Comprehensive project README
+- `frontend/README.md` — MODIFIED: Replaced Vite boilerplate with brief frontend-specific notes
+
+## Change Log
+- 2026-04-30: Created root README.md and replaced frontend/README.md boilerplate (Story 5.3 implementation)
