@@ -1,6 +1,6 @@
 # Story 2.1: Health Check & API Skeleton
 
-Status: review
+Status: done
 
 ## Story
 
@@ -138,6 +138,19 @@ export const buildApp = async (): Promise<FastifyInstance> => {
 ### Important Note on Health Check Response
 
 The epics.md Story 2.1 AC specifies `{ status: "ok" }`. The architecture.md health endpoint definition says `{ status: "ok", db: "connected" }`. For this story, implement only `{ status: "ok" }` since database connectivity will be added in Story 2.3 when the database plugin is implemented. The health endpoint will be extended then to include `db` status.
+
+### Review Findings
+
+- [x] [Review][Decision] Route prefix `/api` hardcoded in path instead of via Fastify prefix option — FIXED: refactored to `fastify.get('/health')` + `register(healthRoutes, { prefix: '/api' })`
+- [x] [Review][Patch] PORT=0 silently becomes 3000 (0 is falsy with `||`) — FIXED: use nullish coalescing with explicit env check [server.ts:4]
+- [x] [Review][Patch] Test env var pollution: process.env.CORS_ORIGIN mutation without isolation — FIXED: use `vi.stubEnv` / `vi.unstubAllEnvs` [server.test.ts:42-55]
+- [x] [Review][Patch] Logger test is a false positive — FIXED: assert `log.level !== 'silent'` instead of `.toBeDefined()` [server.test.ts:58-61]
+- [x] [Review][Defer] CORS origin fallback leaks dev URL if CORS_ORIGIN unset in production — deferred, defensive hardening beyond story scope
+- [x] [Review][Defer] CORS_ORIGIN only supports single origin string — deferred, not in story requirements
+- [x] [Review][Defer] PORT negative/fractional/out-of-range values unvalidated — deferred, Fastify rejects at listen time
+- [x] [Review][Defer] buildApp leaks Fastify instance if second plugin registration fails — deferred, defensive cleanup beyond scope
+- [x] [Review][Defer] fastify-type-provider-zod not wired into Fastify instance — deferred, needed in Story 2.2 when schemas are used
+- [x] [Review][Defer] No 404 behavior tested or custom handler defined — deferred, default Fastify 404 acceptable for now
 
 ## Dev Agent Record
 

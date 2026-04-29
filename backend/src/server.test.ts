@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildApp } from './app.js';
 
@@ -39,7 +39,7 @@ describe('App (buildApp factory)', () => {
   });
 
   it('should return CORS headers for configured origin', async () => {
-    process.env.CORS_ORIGIN = 'http://example.com';
+    vi.stubEnv('CORS_ORIGIN', 'http://example.com');
     const customApp = await buildApp({ logger: false });
 
     const response = await customApp.inject({
@@ -54,13 +54,13 @@ describe('App (buildApp factory)', () => {
       'http://example.com',
     );
 
-    delete process.env.CORS_ORIGIN;
+    vi.unstubAllEnvs();
     await customApp.close();
   });
 
   it('should have logger enabled by default', async () => {
     const appWithLogger = await buildApp();
-    expect(appWithLogger.log).toBeDefined();
+    expect(appWithLogger.log.level).not.toBe('silent');
     await appWithLogger.close();
   });
 });
