@@ -1,5 +1,10 @@
 # Deferred Work
 
+## Deferred from: code review of 2-3-database-repository-integration-tests (2026-04-29)
+
+- No tests for invalid inputs (empty text, malformed UUID) — route layer handles validation via Zod; repository tests focus on contract not boundary defense
+- No test for `update` with `completed: false` toggle-back — AC 6 only specifies `{ completed: true }`; worth adding when test coverage is expanded
+
 ## Deferred from: code review of 2-2-todo-crud-api-with-validation (2026-04-29)
 
 - GET /todos returns unbounded results (no pagination) — spec does not require pagination; revisit when data volume grows
