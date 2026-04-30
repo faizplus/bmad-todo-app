@@ -116,5 +116,13 @@ test.describe('Todo CRUD', () => {
 
     // Verify todo still present after reload
     await expect(page.getByText('Remember me')).toBeVisible();
+
+    // Delete the todo to complete CRUD lifecycle
+    const deleteButton = page.getByRole('button', { name: /delete: remember me/i });
+    await deleteButton.click();
+
+    // Verify todo is removed and empty state shows
+    await expect(page.getByText('Remember me')).not.toBeVisible();
+    await expect(page.getByText(/what do you need to do/i)).toBeVisible();
   });
 });
