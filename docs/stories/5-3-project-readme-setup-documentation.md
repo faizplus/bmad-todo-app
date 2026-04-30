@@ -1,6 +1,6 @@
 # Story 5.3: Project README & Setup Documentation
 
-Status: review
+Status: done
 
 ## Story
 
@@ -182,5 +182,11 @@ None — clean implementation with no issues.
 - `README.md` — NEW: Comprehensive project README
 - `frontend/README.md` — MODIFIED: Replaced Vite boilerplate with brief frontend-specific notes
 
+### Review Findings
+
+- [x] [Review][Patch] AC#6: Not all workspace scripts documented — Added note directing developers to individual package.json files for workspace-specific scripts.
+- [x] [Review][Patch] DATABASE_URL `db` hostname breaks "Backend only" local dev — Added note to Backend-only section advising to change `db` to `localhost` in `.env`. [README.md:49]
+
 ## Change Log
 - 2026-04-30: Created root README.md and replaced frontend/README.md boilerplate (Story 5.3 implementation)
+- 2026-04-30: Code review — 1 decision-needed, 1 patch finding recorded

@@ -44,6 +44,8 @@ cd frontend && npm install && npm run dev
 
 ### Backend only (requires PostgreSQL running)
 
+> **Note:** Update `DATABASE_URL` in `.env` to use `localhost` instead of `db` when running outside Docker.
+
 ```bash
 cd backend && npm install && npm run dev
 ```
@@ -65,6 +67,8 @@ npm run test:e2e      # Playwright E2E tests (requires Docker stack running)
 | `e2e/` | Playwright end-to-end tests |
 | `db/` | PostgreSQL init scripts (auto-run by Docker) |
 | `docs/` | Architecture, PRD, epics, stories |
+
+See individual `package.json` files for additional workspace-specific scripts.
 
 ## Available Scripts
 
