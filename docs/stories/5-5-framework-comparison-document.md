@@ -1,6 +1,6 @@
 # Story 5.5: Framework Comparison Document
 
-Status: ready-for-dev
+Status: done
 
 ## Story
 
@@ -21,78 +21,78 @@ So that I can understand why the chosen stack was selected over alternatives.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Create document structure and introduction (AC: #1, #5)
-  - [ ] 1.1 Create `docs/framework-comparison.md`
-  - [ ] 1.2 Add title, brief introduction explaining this is a technology evaluation for the bmad-todo-app project
-  - [ ] 1.3 Add table of contents / section overview
-  - [ ] 1.4 State the evaluation criteria upfront: performance, developer experience, ecosystem maturity, project suitability
+- [x] Task 1: Create document structure and introduction (AC: #1, #5)
+  - [x] 1.1 Create `docs/framework-comparison.md`
+  - [x] 1.2 Add title, brief introduction explaining this is a technology evaluation for the bmad-todo-app project
+  - [x] 1.3 Add table of contents / section overview
+  - [x] 1.4 State the evaluation criteria upfront: performance, developer experience, ecosystem maturity, project suitability
 
-- [ ] Task 2: Frontend framework comparison (AC: #1, #2, #4)
-  - [ ] 2.1 Compare React vs Vue vs Svelte:
+- [x] Task 2: Frontend framework comparison (AC: #1, #2, #4)
+  - [x] 2.1 Compare React vs Vue vs Svelte:
     - **React** (chosen): Virtual DOM, massive ecosystem, component model, hooks
     - **Vue**: Reactivity system, single-file components, smaller bundle size, gentler learning curve
     - **Svelte**: Compile-time approach, no virtual DOM, smallest bundle, less ecosystem
-  - [ ] 2.2 For each framework, evaluate:
+  - [x] 2.2 For each framework, evaluate:
     - Performance characteristics (bundle size, runtime performance, rendering approach)
     - Developer experience (learning curve, tooling, debugging)
     - Ecosystem maturity (libraries, community size, hiring pool, long-term support)
     - Suitability for THIS project (simple CRUD app with optimistic UI, accessibility needs)
-  - [ ] 2.3 Include build tooling context: Vite works with all three (React, Vue, Svelte)
-  - [ ] 2.4 Document honest trade-offs of React:
+  - [x] 2.3 Include build tooling context: Vite works with all three (React, Vue, Svelte)
+  - [x] 2.4 Document honest trade-offs of React:
     - Larger bundle than Svelte/Vue
     - More boilerplate for simple state management
     - But: largest ecosystem, best library support, most mature accessibility tooling (Radix)
 
-- [ ] Task 3: Backend framework comparison (AC: #1, #2, #4)
-  - [ ] 3.1 Compare Fastify vs Express vs Hono:
+- [x] Task 3: Backend framework comparison (AC: #1, #2, #4)
+  - [x] 3.1 Compare Fastify vs Express vs Hono:
     - **Fastify** (chosen): Schema-based validation, plugin system, TypeScript-first, high performance
     - **Express**: Most popular, minimal, huge middleware ecosystem, legacy patterns
     - **Hono**: Ultra-lightweight, edge-first, Web Standards API, newer
-  - [ ] 3.2 For each framework, evaluate:
+  - [x] 3.2 For each framework, evaluate:
     - Performance characteristics (requests/sec, startup time, memory usage)
     - Developer experience (TypeScript support, validation integration, plugin model)
     - Ecosystem maturity (middleware/plugins available, community, documentation quality)
     - Suitability for THIS project (Zod validation, type-safe routes, Docker deployment)
-  - [ ] 3.3 Document honest trade-offs of Fastify:
+  - [x] 3.3 Document honest trade-offs of Fastify:
     - Steeper learning curve than Express
     - Plugin system adds complexity for simple apps
     - But: native Zod type provider, schema validation built-in, faster than Express
 
-- [ ] Task 4: Database comparison (AC: #1, #2, #4)
-  - [ ] 4.1 Compare PostgreSQL vs SQLite vs MongoDB:
+- [x] Task 4: Database comparison (AC: #1, #2, #4)
+  - [x] 4.1 Compare PostgreSQL vs SQLite vs MongoDB:
     - **PostgreSQL** (chosen): Full ACID, rich query language, extensions, Docker-friendly
     - **SQLite**: Zero-config, file-based, no server process, limited concurrency
     - **MongoDB**: Document-oriented, flexible schema, horizontal scaling
-  - [ ] 4.2 For each database, evaluate:
+  - [x] 4.2 For each database, evaluate:
     - Performance characteristics (read/write speed, concurrency handling, scaling model)
     - Developer experience (setup complexity, query language, migration tooling)
     - Ecosystem maturity (hosting options, tooling, community support)
     - Suitability for THIS project (Docker deployment, single-table CRUD, data integrity needs)
-  - [ ] 4.3 Document honest trade-offs of PostgreSQL:
+  - [x] 4.3 Document honest trade-offs of PostgreSQL:
     - Requires a running server process (Docker container needed)
     - More complex setup than SQLite for a simple app
     - But: production-ready from day one, no migration needed if scaling later, Docker Compose makes setup trivial
 
-- [ ] Task 5: Selection rationale and trade-offs summary (AC: #3, #4)
-  - [ ] 5.1 Write a "Why This Stack" section that ties all choices together:
+- [x] Task 5: Selection rationale and trade-offs summary (AC: #3, #4)
+  - [x] 5.1 Write a "Why This Stack" section that ties all choices together:
     - TypeScript end-to-end (shared Zod schemas)
     - Vite unifies frontend tooling
     - Fastify's type provider + Zod = type-safe API boundaries
     - PostgreSQL + Docker = zero-config production-grade persistence
     - The combination optimizes for type safety, developer experience, and deployment simplicity
-  - [ ] 5.2 Document what the project trades away:
+  - [x] 5.2 Document what the project trades away:
     - Smaller bundle size (could have with Svelte)
     - Simpler backend (could have with Express for this scope)
     - Zero-server database (could have with SQLite)
     - Edge deployment (could have with Hono + SQLite/Turso)
-  - [ ] 5.3 Acknowledge that for a simple todo app, almost any modern stack works — the choices optimize for demonstrating specific patterns (type safety, schema validation, containerization)
+  - [x] 5.3 Acknowledge that for a simple todo app, almost any modern stack works — the choices optimize for demonstrating specific patterns (type safety, schema validation, containerization)
 
-- [ ] Task 6: Final review and formatting (AC: #5)
-  - [ ] 6.1 Ensure document is concise: target 100-200 lines
-  - [ ] 6.2 Use tables for quick comparison where appropriate
-  - [ ] 6.3 Remove any filler or marketing language
-  - [ ] 6.4 Verify all performance claims are reasonable (don't fabricate benchmarks)
-  - [ ] 6.5 Ensure each section has clear headings and is scannable
+- [x] Task 6: Final review and formatting (AC: #5)
+  - [x] 6.1 Ensure document is concise: target 100-200 lines
+  - [x] 6.2 Use tables for quick comparison where appropriate
+  - [x] 6.3 Remove any filler or marketing language
+  - [x] 6.4 Verify all performance claims are reasonable (don't fabricate benchmarks)
+  - [x] 6.5 Ensure each section has clear headings and is scannable
 
 ## Dev Notes
 
@@ -240,9 +240,24 @@ Story 5-4 (AI Integration Log) and 5-3 (README) established the documentation st
 ## Dev Agent Record
 
 ### Agent Model Used
+Claude Opus 4.6 (via GitHub Copilot)
 
 ### Debug Log References
+None — pure documentation story, no debugging required.
 
 ### Completion Notes List
+- Created `docs/framework-comparison.md` (125 lines) covering all three layers
+- Each comparison uses table format + prose for quick scanning
+- Honest trade-offs documented per section and in summary table
+- Performance claims kept qualitative to avoid fabricated benchmarks
+- Document acknowledges the stack is chosen for demonstrating patterns, not minimizing complexity
 
 ### File List
+- `docs/framework-comparison.md` (NEW) — Technology evaluation document
+
+### Review Findings
+- [x] [Review][Patch] Missing table of contents (Task 1.3) [docs/framework-comparison.md] — fixed
+
+### Change Log
+- 2026-04-30: Created framework comparison document covering frontend (React vs Vue vs Svelte), backend (Fastify vs Express vs Hono), and database (PostgreSQL vs SQLite vs MongoDB) with selection rationale and trade-offs
+- 2026-04-30: Code review complete — added TOC section per Task 1.3
